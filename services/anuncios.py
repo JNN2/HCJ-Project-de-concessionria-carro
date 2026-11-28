@@ -23,7 +23,6 @@ COLUNAS = [
     "descricao",
     "localizacao",
     "status",
-    "usuario_id"
 ]
 
 
@@ -63,6 +62,69 @@ def atualizar_status_anuncio(anuncio_id, usuario_id, status):
         temporario.unlink(missing_ok=True)
     return "atualizado"
 
+def buscar_anuncio(anuncio_id):
+    with CAMINHO_CSV.open("r", encoding="utf-8-sig", newline="") as arquivo:
+        leitor = csv.DictReader(arquivo)
+        registros = list(leitor)
+
+    encontrados = [
+        registro for registro in registros
+        if registro["id"] == str(anuncio_id)
+    ]
+
+    if not encontrados:
+        return None
+
+    if len(encontrados) != 1:
+        raise ValueError("Há IDs duplicados no CSV.")
+
+    return encontrados[0]
+
+def atualizar_anuncio(anuncio_id, dados):
+    with CAMINHO_CSV.open("r", encoding="utf-8-sig", newline="") as arquivo:
+        leitor = csv.DictReader(arquivo)
+        colunas = leitor.fieldnames or []
+        registros = list(leitor)
+
+    if len(colunas) != len(set(colunas)):
+        raise ValueError("Cabeçalho CSV incompatível.")
+
+    encontrados = [
+        registro for registro in registros
+        if registro["id"] == str(anuncio_id)
+    ]
+
+    if not encontrados:
+        return "nao_encontrado"
+
+    if len(encontrados) != 1:
+        raise ValueError("Há IDs duplicados no CSV.")
+
+    anuncio = encontrados[0]
+
+    for campo in dados:
+        if campo in COLUNAS and campo not in ("id", "status"):
+            anuncio[campo] = dados[campo]
+
+    temporario = CAMINHO_CSV.with_name(
+        f".veiculos_{uuid4().hex}.tmp"
+    )
+
+    try:
+        with temporario.open("w", encoding="utf-8", newline="") as arquivo:
+            escritor = csv.DictWriter(
+                arquivo,
+                fieldnames=colunas
+            )
+            escritor.writeheader()
+            escritor.writerows(registros)
+
+        os.replace(temporario, CAMINHO_CSV)
+
+    finally:
+        temporario.unlink(missing_ok=True)
+
+    return "atualizado"
 
 def salvar_anuncio(anuncio):
     """
