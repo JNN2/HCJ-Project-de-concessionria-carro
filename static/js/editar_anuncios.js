@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const botaoSalvar = formulario.querySelector(".btn_salvar");
     const mensagem = document.querySelector("#edicao-mensagem");
     const galeria = formulario.querySelector(".edicao_fotos");
+    console.log("GALERIA:", galeria);
+console.log("FOTOS ENCONTRADAS:", galeria.querySelectorAll(".edicao_foto").length);
     const inputFotos = document.querySelector("#novas_fotos");
     const MAX_FOTOS = 8;
     const MAX_TAMANHO = 5 * 1024 * 1024;

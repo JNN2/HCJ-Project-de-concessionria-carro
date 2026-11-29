@@ -85,14 +85,14 @@
                 <h2>Fotos do veículo</h2>
                 <p class="edicao_descricao">Gerencie as fotos do seu veículo</p>
 
-                <div class="edicao_fotos" data-foto="{{ foto }}">
+                <div class="edicao_fotos">
                         {% for foto in veiculo.imagens %}
-                            <div class="edicao_foto">
+                            <div class="edicao_foto" data-foto="{{ foto }}">
                                 <img src="{{ url_for('static', filename='images/' ~ foto) }}" alt="Foto de {{ veiculo.marca }} {{ veiculo.modelo }}">
                                 <div class="edicao_foto_acoes">
-                                <button type="button" class="btn_remover" aria-label="Remover foto">Remover</button>
-                                <button type="button" class="btn_mover" aria-label="Mover foto para a esquerda">←</button>
-                                <button type="button" class="btn_mover" aria-label="Mover foto para a direita">→</button>
+                                    <button type="button" class="btn_remover" aria-label="Remover foto">Remover</button>
+                                    <button type="button" class="btn_mover" aria-label="Mover foto para a esquerda">←</button>
+                                    <button type="button" class="btn_mover" aria-label="Mover foto para a direita">→</button>
                                 </div>
                             </div>
                     {% else %}
