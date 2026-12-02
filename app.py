@@ -2,12 +2,11 @@ from flask import (Flask, abort, jsonify, render_template, request)
 from routes.cadastro import registrar_rotas_cadastro
 from routes.anuncios import registrar_rotas_anuncios
 from routes.meus_anuncios import registrar_rotas_meus_anuncios
+from routes.editar_anuncio import registrar_rotas_editar_anuncio
 import os
 import csv
 
 app = Flask(__name__)
-app.jinja_env.globals.update(formatar_preco=formatar_preco)
-# Necessária para mensagens flash e sessões.
 # Configure FLASK_SECRET_KEY no ambiente em produção.
 app.config["SECRET_KEY"] = os.environ.get(
     "FLASK_SECRET_KEY",
@@ -22,6 +21,9 @@ def converter_preco(preco):
 
 def formatar_preco(preco):
     return f"{preco:,.0f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+app.jinja_env.globals.update(formatar_preco=formatar_preco)
+# Necessária para mensagens flash e sessões.
 
 def carregar_veiculos():
     veiculos = []
@@ -64,6 +66,7 @@ def obter_opcoes_filtros(veiculos):
 registrar_rotas_cadastro(app)
 registrar_rotas_anuncios(app)
 registrar_rotas_meus_anuncios(app, carregar_veiculos)
+registrar_rotas_editar_anuncio(app, carregar_veiculos)
 # Limita o tamanho total dos dados enviados.
 # Até 8 imagens de 5 MB, mais os dados do formulário.
 app.config["MAX_CONTENT_LENGTH"] = 42 * 1024 * 1024
@@ -157,17 +160,6 @@ def detalhes_veiculo(id):
         "detalhes_veiculo.html",
         veiculo=veiculo
     )
-
-@app.route('/editar-anuncio/<int:id>')
-def editar_anuncio(id):
-    veiculos = carregar_veiculos()
-    veiculo = next((v for v in veiculos if v['id'] == id), None)
-    
-    if veiculo is None:
-        abort(404)
-
-    return render_template('editar_anuncio.html', veiculo=veiculo)
-
 
 if __name__ == "__main__":
     app.run(debug=True)
