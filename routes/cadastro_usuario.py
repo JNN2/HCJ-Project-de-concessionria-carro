@@ -19,7 +19,11 @@ def cadastrar_usuario():
 
         if not nome or not telefone or not idade or not email or not senha:
             erro = "Preencha todos os campos."
-        elif not idade.isdigit():
+        elif len(nome.split()) < 2:
+            erro = "Informe seu nome completo."
+        elif not telefone.replace("(", "").replace(")", "").replace("-", "").replace(" ", "").isdigit() or len(telefone.replace("(", "").replace(")", "").replace("-", "").replace(" ", "")) not in (10, 11):
+            erro = "Informe um telefone válido."
+        elif not idade.isdigit() or not 1 <= int(idade) <= 120:
             erro = "Informe uma idade válida."
         elif "@" not in email or "." not in email:
             erro = "Informe um e-mail válido."
@@ -27,7 +31,6 @@ def cadastrar_usuario():
             erro = "A senha deve ter pelo menos 8 caracteres."
         else:
             sucesso = "Cadastro realizado com sucesso!"
-
     return render_template(
         "cadastrar_usuario.html",
         erro=erro,
