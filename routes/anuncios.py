@@ -1,5 +1,5 @@
 import csv
-from routes.cadastro import (MARCAS, COMBUSTIVEIS, TRANSMISSOES, CARROCERIAS, CAMPOS)
+from services.validacoes import (MARCAS, COMBUSTIVEIS, TRANSMISSOES, CARROCERIAS, CAMPOS)
 from flask import current_app, jsonify, request, session
 from datetime import date
 from decimal import Decimal, InvalidOperation
