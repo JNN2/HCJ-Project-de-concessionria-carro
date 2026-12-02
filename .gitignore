@@ -1,6 +1,12 @@
+
+# ==========================================
+# HCJ MOTORS - GITIGNORE
+# ==========================================
+
 # Ambiente virtual Python
 venv/
 .venv/
+env/
 
 # Arquivos temporários do Python
 __pycache__/
@@ -18,5 +24,24 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 
+# Arquivos temporários do macOS
+.DS_Store
+
 # Arquivos de log
 *.log
+
+# Arquivos temporários do CSV
+data/.veiculos_*.tmp
+
+# Imagens geradas pelo cadastro de veículos
+static/images/veiculo_*
+
+# Arquivos de testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Arquivos de distribuição Python
+build/
+dist/
+*.egg-info/
