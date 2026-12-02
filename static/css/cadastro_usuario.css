@@ -70,6 +70,22 @@
     border-color: var(--primary-hover);
 }
 
+.mensagem_erro{
+    color: #b42318;
+    background: #fee4e2;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.mensagem_sucesso{
+    color: #067647;
+    background: #d1fadf;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
 @media (max-width: 700px) {
     .cadastro_usuario {
         padding: 30px 15px;
