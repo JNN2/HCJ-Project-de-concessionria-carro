@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cadastro_usuario.css') }}">
+{% endblock %}
+
+{% block title %}
+Cadastrar Usuário | HCJ Motors
+{% endblock %}
+
+{% block content %}
+
+<section class="cadastro_usuario">
+    <div class="cadastro_usuario_container">
+        <h1>Criar Conta</h1>
+        <form class="formulario_cadastro_usuario" method="post">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+            <label for="senha">Senha</label>
+            <input id="senha" type="password" name="senha" required>
+            <button class="botao_cadastro" type="submit" >Criar Conta</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
