@@ -1,9 +1,7 @@
 //Galeria de imagens do veículo
-
 document.addEventListener("DOMContentLoaded", () => {
     const galeria = document.querySelector(".galeria");
     if (!galeria) return;
-
     const principal = galeria.querySelector("#galeria-foto-principal");
     if (!principal) return;
 
@@ -78,13 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
             evento.preventDefault();
             mostrarFoto(atual + 1);
         }
-
         if (evento.key === "ArrowLeft") {
             evento.preventDefault();
             mostrarFoto(atual - 1);
         }
     });
-
     // Gestos de deslizar no celular
     let inicioToque = null;
 
@@ -96,13 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     area?.addEventListener("touchend", evento => {
         if (inicioToque === null || fotos.length < 2) return;
-
         const distancia = evento.changedTouches[0].screenX - inicioToque;
-
-        if (Math.abs(distancia) > 45) {
-            mostrarFoto(atual + (distancia < 0 ? 1 : -1));
-        }
-
+        if (Math.abs(distancia) > 45) { mostrarFoto(atual + (distancia < 0 ? 1 : -1));}
         inicioToque = null;
     }, { passive: true });
 
