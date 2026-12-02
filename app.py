@@ -1,9 +1,18 @@
 from flask import (Flask, abort, jsonify, render_template, request)
 from routes.cadastro import registrar_rotas_cadastro
 from routes.anuncios import registrar_rotas_anuncios
+from routes.meus_anuncios import registrar_rotas_meus_anuncios
 import os
 import csv
 
+app = Flask(__name__)
+app.jinja_env.globals.update(formatar_preco=formatar_preco)
+# Necessária para mensagens flash e sessões.
+# Configure FLASK_SECRET_KEY no ambiente em produção.
+app.config["SECRET_KEY"] = os.environ.get(
+    "FLASK_SECRET_KEY",
+    "chave-apenas-para-desenvolvimento-local"
+)
 def converter_preco(preco):
     preco = preco.strip()
     preco = preco.replace(".", "")
@@ -50,17 +59,11 @@ def obter_opcoes_filtros(veiculos):
         "modelos": sorted(set(v["modelo"] for v in veiculos))
     }
 
-app = Flask(__name__)
-app.jinja_env.globals.update(formatar_preco=formatar_preco)
-# Necessária para mensagens flash e sessões.
-# Configure FLASK_SECRET_KEY no ambiente em produção.
-app.config["SECRET_KEY"] = os.environ.get(
-    "FLASK_SECRET_KEY",
-    "chave-apenas-para-desenvolvimento-local"
-)
+
 # Rota de cadastro de viuculos
 registrar_rotas_cadastro(app)
 registrar_rotas_anuncios(app)
+registrar_rotas_meus_anuncios(app, carregar_veiculos)
 # Limita o tamanho total dos dados enviados.
 # Até 8 imagens de 5 MB, mais os dados do formulário.
 app.config["MAX_CONTENT_LENGTH"] = 42 * 1024 * 1024
@@ -165,16 +168,6 @@ def editar_anuncio(id):
 
     return render_template('editar_anuncio.html', veiculo=veiculo)
 
-
-@app.route("/meus-anuncios")
-def meus_anuncios():
-    veiculos = carregar_veiculos()
-    # Temporário: ainda não existe filtro por vendedor autenticado
-    anuncios = veiculos
-    return render_template(
-        "meus_anuncios.html",
-        anuncios=anuncios
-    )
 
 if __name__ == "__main__":
     app.run(debug=True)
