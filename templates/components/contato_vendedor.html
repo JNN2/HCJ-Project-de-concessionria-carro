@@ -1,9 +1,11 @@
 <!-- Componente de contato com o vendedor -->
 <section class="interesse" aria-labelledby="interesse-titulo">
     <h2 id="interesse-titulo">Tenho interesse</h2>
-    <p> Entre em contato diretamente com o vendedor
+    <p>
+        Entre em contato diretamente com o vendedor
         para obter mais informações sobre este veículo.
     </p>
+
     <!-- Informações do vendedor -->
     <div class="vendedor-info">
         <div class="vendedor-icone">
@@ -15,7 +17,7 @@
         </div>
     </div>
     <!-- Botão de contato pelo WhatsApp -->
-    <button type="button" id="btn-contato-vendedor" class="btn-whatsapp" data-id="{{ veiculo.id }}">
+    <button type="button" id="btn-contato-vendedor" class="btn-whatsapp" data-id="{{ veiculo.id }}" data-marca="{{ veiculo.marca }}" data-modelo="{{ veiculo.modelo }}" data-ano="{{ veiculo.ano }}" >
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
         Conversar pelo WhatsApp
     </button>
@@ -24,6 +26,6 @@
         <i class="fa-solid fa-lock" aria-hidden="true"></i>
         É necessário estar autenticado para entrar em contato.
     </p>
-    <!-- Mensagens de erro ou confirmação -->
+    <!-- Mensagens retornadas pelo JavaScript -->
     <div id="contato-mensagem" role="status" aria-live="polite"></div>
 </section>
