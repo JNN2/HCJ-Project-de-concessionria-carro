@@ -20,6 +20,7 @@ Cadastrar Usuário | HCJ Motors
         {% if sucesso %}
             <p class="mensagem_sucesso">{{ sucesso }}</p>
         {% endif %}
+
         <form class="formulario_cadastro_usuario" action="{{ url_for('cadastrar_usuario') }}" method="post" novalidate>
             <label for="nome">Nome completo</label>
             <input id="nome" type="text" name="nome" value="{{ nome }}" required>
