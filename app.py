@@ -13,6 +13,8 @@ app.config["SECRET_KEY"] = os.environ.get(
     "FLASK_SECRET_KEY",
     "chave-apenas-para-desenvolvimento-local"
 )
+
+
 def converter_preco(preco):
     preco = preco.strip()
     preco = preco.replace(".", "")
@@ -20,11 +22,14 @@ def converter_preco(preco):
 
     return float(preco)
 
+
 def formatar_preco(preco):
     return f"{preco:,.0f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
+
 app.jinja_env.globals.update(formatar_preco=formatar_preco)
 # Necessária para mensagens flash e sessões.
+
 
 def carregar_veiculos():
     veiculos = []
@@ -38,7 +43,8 @@ def carregar_veiculos():
             veiculo["id"] = int(veiculo["id"])
             veiculo["preco"] = converter_preco(veiculo["preco"])
             veiculo["ano"] = int(veiculo["ano"])
-            veiculo["quilometragem"] = int(veiculo["quilometragem"].replace(".",""))
+            veiculo["quilometragem"] = int(
+                veiculo["quilometragem"].replace(".", ""))
             # Converte as imagens do CSV em uma lista Python
             fotos = veiculo.get("imagens", "").strip()
             veiculo["imagens"] = [
@@ -54,6 +60,7 @@ def carregar_veiculos():
 
             veiculos.append(veiculo)
     return veiculos
+
 
 def obter_opcoes_filtros(veiculos):
     return {
@@ -74,6 +81,8 @@ registrar_rotas_editar_anuncio(app, carregar_veiculos)
 app.config["MAX_CONTENT_LENGTH"] = 42 * 1024 * 1024
 
 # Página inicial
+
+
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -82,7 +91,10 @@ def home():
 # Catálogo de veículos
 @app.route("/catalogo")
 def catalogo():
-    veiculos = carregar_veiculos()
+    veiculos = [
+        veiculo for veiculo in carregar_veiculos()
+        if veiculo.get("status") == "ativo"
+    ]
     opcoes = obter_opcoes_filtros(veiculos)
 
     return render_template(
@@ -92,10 +104,15 @@ def catalogo():
     )
 
 # Resultados da pesquisa
+
+
 @app.route("/resultados-pesquisa")
 def resultados_pesquisa():
     termo = request.args.get("busca", "").strip().lower()
-    veiculos = carregar_veiculos()
+    veiculos = [
+        veiculo for veiculo in carregar_veiculos()
+        if veiculo.get("status") == "ativo"
+    ]
     localizacao = request.args.get("localizacao", "").strip().lower()
     marca = request.args.get("marca", "").strip().lower()
     modelo = request.args.get("modelo", "").strip().lower()
@@ -138,10 +155,11 @@ def resultados_pesquisa():
     opcoes = obter_opcoes_filtros(veiculos)
 
     return render_template(
-    "catalogo.html",
-    veiculos=resultados,
-    **opcoes
-)
+        "catalogo.html",
+        veiculos=resultados,
+        **opcoes
+    )
+
 
 @app.route("/api/veiculos")
 def api_veiculos():
@@ -149,6 +167,8 @@ def api_veiculos():
     return jsonify(veiculos)
 
 # Detalhes do veículo
+
+
 @app.route("/detalhes/<int:id>")
 def detalhes_veiculo(id):
     veiculo = next(
@@ -162,6 +182,7 @@ def detalhes_veiculo(id):
         "detalhes_veiculo.html",
         veiculo=veiculo
     )
+
 
 if __name__ == "__main__":
     app.run(debug=True)
