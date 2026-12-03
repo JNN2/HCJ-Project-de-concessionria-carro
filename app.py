@@ -1,6 +1,7 @@
 from flask import (Flask, abort, jsonify, render_template, request)
 from routes.cadastro import registrar_rotas_cadastro
 from routes.anuncios import registrar_rotas_anuncios
+from routes.cadastro_usuario import registrar_rotas_cadastro_usuario
 from routes.meus_anuncios import registrar_rotas_meus_anuncios
 from routes.editar_anuncio import registrar_rotas_editar_anuncio
 import os
@@ -65,6 +66,7 @@ def obter_opcoes_filtros(veiculos):
 # Rota de cadastro de viuculos
 registrar_rotas_cadastro(app)
 registrar_rotas_anuncios(app)
+registrar_rotas_cadastro_usuario(app)
 registrar_rotas_meus_anuncios(app, carregar_veiculos)
 registrar_rotas_editar_anuncio(app, carregar_veiculos)
 # Limita o tamanho total dos dados enviados.
