@@ -1,7 +1,6 @@
 # HCJ Motors
-# HCJ Motors
 
-<img src="static/images/logo-hcj-black.png" width="200" alt="Logo HCJ Motors">
+<img src="static/images/logo-hcj-white.png" width="200" alt="Logo HCJ Motors">
 
 ### Tema escuro
 
@@ -37,8 +36,7 @@ O HCJ Motors é uma plataforma web desenvolvida para facilitar a compra e venda 
 
 ## Casos de uso
 
-<img width="1200" alt="Diagrama de casos de uso do HCJ Motors" src="docs/images/HCJ_Motors_diagrama.drawio.png" />
-![Casos de uso](static/images/HCJ_Motors_diagrama.drawio.png)
+<img src="static/images/HCJ_Motors_diagrama.drawio.png" width="100%" alt="Diagrama de casos de uso">
 
 ## Tecnologias utilizadas
 
@@ -55,8 +53,7 @@ O HCJ Motors é uma plataforma web desenvolvida para facilitar a compra e venda 
 
 O sistema utiliza uma arquitetura cliente-servidor organizada em três camadas: apresentação, aplicação e armazenamento de dados.
 
-<img width="1200" alt="Diagrama de casos de uso do HCJ Motors" src="docs/images/mermaid-diagram.png" />
-![Arquitetura](static/images/mermaid-diagram.png)
+<img src="static/images/mermaid-diagram.png" width="100%" alt="Arquitetura do projeto">
 
 - **Cliente:** interface web acessada pelo navegador.
 - **Servidor:** processamento das requisições, regras de negócio, rotas Flask e renderização dos templates Jinja2.
