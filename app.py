@@ -3,6 +3,7 @@ from routes.cadastro import registrar_rotas_cadastro
 from routes.anuncios import registrar_rotas_anuncios
 from routes.meus_anuncios import registrar_rotas_meus_anuncios
 from routes.editar_anuncio import registrar_rotas_editar_anuncio
+from routes.login import registrar_rotas_login
 import os
 import csv
 
@@ -64,6 +65,7 @@ def obter_opcoes_filtros(veiculos):
 
 # Rota de cadastro de viuculos
 registrar_rotas_cadastro(app)
+registrar_rotas_login(app)
 registrar_rotas_anuncios(app)
 registrar_rotas_meus_anuncios(app, carregar_veiculos)
 registrar_rotas_editar_anuncio(app, carregar_veiculos)

@@ -24,7 +24,12 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/detalhes.css') }}">
     {% endif %}
-    <!-- CSS Catálogo e Veículos em Destaque -->
+    <!-- CSS da tela de login -->
+    {% if request.endpoint == 'login' %}
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}">
+    {% endif %}
+        <!-- CSS Catálogo e Veículos em Destaque -->
     {% if request.endpoint in ['home', 'catalogo', 'resultados_pesquisa'] %}
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/catalogo.css') }}">
@@ -161,6 +166,11 @@
     <!-- JavaScript da Homepage -->
     {% if request.endpoint == 'home' %}
     <script src="{{ url_for('static', filename='js/home.js') }}"
+            defer></script>
+    {% endif %}
+    <!-- JavaScript da tela de login -->
+    {% if request.endpoint == 'login' %}
+    <script src="{{ url_for('static', filename='js/login.js') }}"
             defer></script>
     {% endif %}
     <!-- JavaScript Cadastro de Veículos -->
