@@ -4,6 +4,7 @@ from routes.anuncios import registrar_rotas_anuncios
 from routes.cadastro_usuario import registrar_rotas_cadastro_usuario
 from routes.meus_anuncios import registrar_rotas_meus_anuncios
 from routes.editar_anuncio import registrar_rotas_editar_anuncio
+from routes.login import registrar_rotas_login
 import os
 import csv
 
@@ -72,6 +73,7 @@ def obter_opcoes_filtros(veiculos):
 
 # Rota de cadastro de viuculos
 registrar_rotas_cadastro(app)
+registrar_rotas_login(app)
 registrar_rotas_anuncios(app)
 registrar_rotas_cadastro_usuario(app)
 registrar_rotas_meus_anuncios(app, carregar_veiculos)
@@ -80,12 +82,16 @@ registrar_rotas_editar_anuncio(app, carregar_veiculos)
 # Até 8 imagens de 5 MB, mais os dados do formulário.
 app.config["MAX_CONTENT_LENGTH"] = 42 * 1024 * 1024
 
+@app.context_processor
+def disponibilizar_endpoints():
+    return {"endpoints_disponiveis": app.view_functions}
+
 # Página inicial
 
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("home.html")
 
 
 # Catálogo de veículos
