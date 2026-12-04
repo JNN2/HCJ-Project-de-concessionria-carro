@@ -1,12 +1,15 @@
 # HCJ Motors
-<img width="900" alt="Homepage do HCJ Motors — tema escuro" src="docs/images/logo-hcj-black.png" />
-![logo](static/images/logo-hcj-black.png)
+# HCJ Motors
 
-<img width="1350" alt="Homepage do HCJ Motors — tema escuro" src="docs/images/homepage_black.png" />
-![Tema escuro](static/images/homepage_black.png)
+<img src="static/images/logo-hcj-black.png" width="200" alt="Logo HCJ Motors">
 
-<img width="1350" alt="Homepage do HCJ Motors — tema claro" src="docs/images/homepage_white.png" />
-![Tema claro](static/images/homepage_white.png)
+### Tema escuro
+
+<img src="static/images/homepage_black.png" width="100%" alt="Homepage tema escuro">
+
+### Tema claro
+
+<img src="static/images/homepage_white.png" width="100%" alt="Homepage tema claro">
 
 ## Descrição do projeto
 
