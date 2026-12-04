@@ -71,10 +71,14 @@ registrar_rotas_editar_anuncio(app, carregar_veiculos)
 # Até 8 imagens de 5 MB, mais os dados do formulário.
 app.config["MAX_CONTENT_LENGTH"] = 42 * 1024 * 1024
 
+@app.context_processor
+def disponibilizar_endpoints():
+    return {"endpoints_disponiveis": app.view_functions}
+
 # Página inicial
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("home.html")
 
 
 # Catálogo de veículos
