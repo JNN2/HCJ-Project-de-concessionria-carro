@@ -1,5 +1,7 @@
 from flask import render_template, request
-
+import csv
+import os
+from werkzeug.security import generate_password_hash
 
 def cadastrar_usuario():
     erro = None
@@ -29,8 +31,17 @@ def cadastrar_usuario():
             erro = "Informe um e-mail válido."
         elif len(senha) < 8:
             erro = "A senha deve ter pelo menos 8 caracteres."
+        elif email_existente(email):
+            erro = "Este e-mail já está cadastrado"
         else:
+            caminho = os.path.join(os.path.dirname(__file__), "..", "data", "usuarios.csv")
+
+            with open(caminho, "a", encoding="utf-8", newline="") as arquivo:
+                    escritor = csv.writer(arquivo)
+
+                    escritor.writerow([nome, telefone, idade, email.lower(), generate_password_hash(senha)])
             sucesso = "Cadastro realizado com sucesso!"
+
     return render_template(
         "cadastrar_usuario.html",
         erro=erro,
@@ -47,3 +58,15 @@ def registrar_rotas_cadastro_usuario(app):
         view_func=cadastrar_usuario,
         methods=["GET", "POST"]
     )
+
+def email_existente(email):
+    caminho = os.path.join(os.path.dirname(__file__), "..", "data", "usuarios.csv")
+
+    with open(caminho, "r", encoding="utf-8", newline="") as arquivo:
+        leitor = csv.DictReader(arquivo)
+
+        for usuario in leitor:
+            if usuario["email"].strip().lower() == email.strip().lower():
+                return True
+
+    return False
