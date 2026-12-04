@@ -3,6 +3,15 @@ import csv
 import os
 from werkzeug.security import generate_password_hash
 
+def id_usuario():
+    caminho = os.path.join(os.path.dirname(__file__), "..", "data", "usuarios.csv")
+
+    with open(caminho, "r", encoding = "utf-8", newline="") as arquivo:
+        leitor = csv.DictReader(arquivo)
+        ids = [int(usuario["id_usuario"]) for usuario in leitor if usuario ["id_usuario"].isdigit() ]
+
+    return max(ids, default=0) + 1 
+
 def cadastrar_usuario():
     erro = None
     sucesso = None
@@ -39,7 +48,7 @@ def cadastrar_usuario():
             with open(caminho, "a", encoding="utf-8", newline="") as arquivo:
                     escritor = csv.writer(arquivo)
 
-                    escritor.writerow([nome, telefone, idade, email.lower(), generate_password_hash(senha)])
+                    escritor.writerow([id_usuario(), nome, telefone, idade, email.lower(), generate_password_hash(senha)])
             sucesso = "Cadastro realizado com sucesso!"
 
     return render_template(

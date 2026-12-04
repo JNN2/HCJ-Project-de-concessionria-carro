@@ -1,1 +1,4 @@
-nome,telefone,idade,email,senha
+id_usuario,nome,telefone,idade,email,senha
+1,elton fernades,83998466745,19,elton@gmail.com,scrypt:32768:8:1$WEdc1bKLLopXBMa9$441d0c3371dde438305aae27dbf1968b445d364a24a8a421eb480d5c807d0a95aa596b4590e8e80e37e1e26d91d98ffd803b1cab116fe559c58bbc829f418af4
+2,Henrique Fernandes de Araujo,83998466742,19,henrique.araujo.1@academico.ifpb.edu.br,scrypt:32768:8:1$iE71LZkt3E4rFhyQ$af87bd756248b6fc474485d5ae08ab7957b39e5b0955dfc782c941da80072c7fd68b1a5b27532e57e680b97cecf38d9926ca97ddcda337dcf29c7a76974e258f
+3,rafael fernandes de araujo,83998466741,19,rafael@academico.ifpb.edu.br,scrypt:32768:8:1$JA0dJMaRbRxuX0ZV$d3ee5dafddaf8a6e9bbaa91065a04b6e390e25f129ef1a035b6479939998037a5fdb26e5753cef427431efacce6ea28cfba1ad8c8028ed1f4b33354efa37a137
