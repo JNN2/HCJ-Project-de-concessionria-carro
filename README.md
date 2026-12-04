@@ -1,8 +1,12 @@
 # HCJ Motors
+<img width="900" alt="Homepage do HCJ Motors — tema escuro" src="docs/images/logo-hcj-black.png" />
+![logo](static/images/logo-hcj-black.png)
 
-<img width="1350" alt="Homepage do HCJ Motors — tema escuro" src="docs/images/home-dark.webp" />
+<img width="1350" alt="Homepage do HCJ Motors — tema escuro" src="docs/images/homepage_black.png" />
+![Tema escuro](static/images/homepage_black.png)
 
-<img width="1350" alt="Homepage do HCJ Motors — tema claro" src="docs/images/home-light.webp" />
+<img width="1350" alt="Homepage do HCJ Motors — tema claro" src="docs/images/homepage_white.png" />
+![Tema claro](static/images/homepage_white.png)
 
 ## Descrição do projeto
 
@@ -30,7 +34,8 @@ O HCJ Motors é uma plataforma web desenvolvida para facilitar a compra e venda 
 
 ## Casos de uso
 
-<img width="1200" alt="Diagrama de casos de uso do HCJ Motors" src="docs/images/casos-de-uso.webp" />
+<img width="1200" alt="Diagrama de casos de uso do HCJ Motors" src="docs/images/HCJ_Motors_diagrama.drawio.png" />
+![Casos de uso](static/images/HCJ_Motors_diagrama.drawio.png)
 
 ## Tecnologias utilizadas
 
@@ -47,11 +52,8 @@ O HCJ Motors é uma plataforma web desenvolvida para facilitar a compra e venda 
 
 O sistema utiliza uma arquitetura cliente-servidor organizada em três camadas: apresentação, aplicação e armazenamento de dados.
 
-```mermaid
-flowchart LR
-    A["Cliente<br/>HTML5, CSS3 e JavaScript"] <-->|HTTP| B["Servidor<br/>Python e Flask"]
-    B <-->|"Leitura e escrita"| C["Armazenamento<br/>Arquivos CSV e imagens"]
-```
+<img width="1200" alt="Diagrama de casos de uso do HCJ Motors" src="docs/images/mermaid-diagram.png" />
+![Arquitetura](static/images/mermaid-diagram.png)
 
 - **Cliente:** interface web acessada pelo navegador.
 - **Servidor:** processamento das requisições, regras de negócio, rotas Flask e renderização dos templates Jinja2.
@@ -106,4 +108,7 @@ http://127.0.0.1:5000
 ## Autores
 
 - Jailton Costa Bezerra
-<!-- Adicionar os nomes dos demais integrantes da equipe. -->
+- Cauã de Vasconcelos Nascimento
+- Henrique Fernandes de Araujo
+- Zenildo de Melo Cezar Neto
+
