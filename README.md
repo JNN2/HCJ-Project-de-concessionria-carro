@@ -1,0 +1,114 @@
+# HCJ Motors
+
+<img src="static/images/logo-hcj-white.png" width="200" alt="Logo HCJ Motors">
+
+### Tema escuro
+
+<img src="static/images/homepage_black.png" width="100%" alt="Homepage tema escuro">
+
+### Tema claro
+
+<img src="static/images/homepage_white.png" width="100%" alt="Homepage tema claro">
+
+## Descrição do projeto
+
+O HCJ Motors é uma plataforma web desenvolvida para facilitar a compra e venda de veículos. O sistema permite que visitantes explorem um catálogo de veículos, realizem pesquisas, utilizem filtros e consultem informações detalhadas sobre os anúncios. O projeto também contempla a criação de contas, o gerenciamento de anúncios pelos vendedores e o contato entre compradores e vendedores por meio do WhatsApp.
+
+## Funcionalidades
+
+- Visualização da página inicial e do catálogo de veículos
+- Pesquisa de veículos por palavra-chave (marca ou modelo)
+- Filtro de veículos por localização, marca, modelo, ano, quilometragem e preço
+- Visualização de informações detalhadas e galeria de imagens dos veículos
+- Alternância entre os temas claro e escuro
+- Cadastro de usuários
+- Cadastro, edição e consulta dos próprios anúncios de veículos
+
+### Funcionalidades previstas no diagrama de casos de uso
+
+- Autenticação de usuários
+- Visualização do perfil e edição de dados pessoais
+- Contato com o vendedor pelo WhatsApp para usuários autenticados
+- Pausa e reativação de anúncios
+- Visualização do painel administrativo
+- Consulta de usuários cadastrados e de anúncios publicados
+- Remoção de anúncios irregulares pela administração
+
+## Casos de uso
+
+<img src="static/images/HCJ_Motors_diagrama.drawio.png" width="100%" alt="Diagrama de casos de uso">
+
+## Tecnologias utilizadas
+
+- Python
+- Flask
+- HTML5
+- CSS3
+- JavaScript
+- Jinja2 (templates HTML)
+- CSV (armazenamento de dados)
+- Pillow (processamento de imagens)
+
+## Arquitetura do projeto
+
+O sistema utiliza uma arquitetura cliente-servidor organizada em três camadas: apresentação, aplicação e armazenamento de dados.
+
+<img src="static/images/mermaid-diagram.png" width="100%" alt="Arquitetura do projeto">
+
+- **Cliente:** interface web acessada pelo navegador.
+- **Servidor:** processamento das requisições, regras de negócio, rotas Flask e renderização dos templates Jinja2.
+- **Armazenamento:** persistência de dados em arquivos CSV e armazenamento de imagens dos veículos.
+
+## Como executar
+
+1. Clone o repositório
+
+```bash
+git clone https://github.com/JNN2/HCJ-Project-de-concessionria-carro.git
+```
+
+2. Entre na pasta
+
+```bash
+cd HCJ-Project-de-concessionria-carro
+```
+
+3. Crie um ambiente virtual
+
+Windows:
+
+```bash
+python -m venv .venv
+```
+
+Ative:
+
+```bash
+.venv\Scripts\activate
+```
+
+4. Instale as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+5. Execute o projeto
+
+```bash
+python app.py
+```
+
+6. Abra o navegador em
+
+```text
+http://127.0.0.1:5000
+```
+
+## Autores
+
+- Jailton Costa Bezerra
+- Cauã de Vasconcelos Nascimento
+- Henrique Fernandes de Araujo
+- Zenildo de Melo Cezar Neto
+

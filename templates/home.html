@@ -1,0 +1,218 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+HCJ Motors | Início
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     BANNER PRINCIPAL
+     ===================================================== -->
+
+<section class="hero">
+
+    <!-- Imagem de fundo do tema escuro -->
+    <div class="hero-background hero-dark"></div>
+
+    <!-- Imagem de fundo do tema claro -->
+    <div class="hero-background hero-light"></div>
+
+
+    <!-- Conteúdo principal -->
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <h1>HCJ <span>Motors</span></h1>
+
+            <h2>Seu próximo carro está aqui.</h2>
+
+            <p>
+                Conquiste a estrada com qualidade,
+                segurança e o melhor atendimento.
+            </p>
+
+
+            <!-- Botão exclusivo de usuários autenticados -->
+            {% if session.get('usuario_id') %}
+
+                <div class="hero-buttons">
+
+                    <a href="{{ url_for('cadastrar_veiculo') }}"
+                       class="btn btn-primary">
+
+                        <i class="fa-solid fa-circle-plus"
+                           aria-hidden="true"></i>
+
+                        Cadastrar Veículo
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     VEÍCULOS EM DESTAQUE
+     ===================================================== -->
+
+<section class="home-destaques">
+
+    <div class="container">
+
+        <!-- Cabeçalho da seção -->
+        <div class="destaques-cabecalho">
+
+            <div class="destaques-titulo">
+
+                <h2>Veículos <span>em destaque</span></h2>
+
+                <p>
+                    Encontre seu próximo carro na HCJ Motors.
+                </p>
+
+            </div>
+
+
+            <!-- Controles do carrossel -->
+            <div class="destaques-controles">
+
+                <!-- Botão anterior -->
+                <button type="button"
+                        id="destaques-anterior"
+                        class="carrossel-botao"
+                        aria-label="Veículos anteriores">
+
+                    <i class="fa-solid fa-chevron-left"
+                       aria-hidden="true"></i>
+
+                </button>
+
+
+                <!-- Botão próximo -->
+                <button type="button"
+                        id="destaques-proximo"
+                        class="carrossel-botao"
+                        aria-label="Próximos veículos">
+
+                    <i class="fa-solid fa-chevron-right"
+                       aria-hidden="true"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Carrossel de veículos carregados pela API -->
+        <div id="veiculos-destaque"
+             class="catalogo-veiculos destaques-carrossel"
+             data-api="{{ url_for('api_veiculos') }}"
+             data-imagens="{{ url_for('static', filename='images/') }}"
+             data-detalhes="{{ url_for('detalhes_veiculo', id=0) }}"
+             data-catalogo="{{ url_for('catalogo') }}"
+             aria-live="polite"
+             aria-label="Veículos em destaque"
+             tabindex="0">
+
+            <!-- Os cards são adicionados pelo home.js -->
+            <p>Carregando veículos...</p>
+
+        </div>
+
+
+        <!-- Orientação para navegação no carrossel -->
+        <div class="destaques-orientacao">
+
+            <i class="fa-solid fa-arrows-left-right"
+               aria-hidden="true"></i>
+
+            <span>
+                Deslize para descobrir mais veículos
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BENEFÍCIOS DA HCJ MOTORS
+     ===================================================== -->
+
+<section class="home-beneficios">
+
+    <div class="container benefits-content">
+
+        <!-- Veículos verificados -->
+        <div class="benefit-item">
+
+            <i class="fa-solid fa-shield-halved"
+               aria-hidden="true"></i>
+
+            <span>
+                Veículos<br>
+                Verificados
+            </span>
+
+        </div>
+
+
+        <!-- Compra segura -->
+        <div class="benefit-item">
+
+            <i class="fa-solid fa-handshake"
+               aria-hidden="true"></i>
+
+            <span>
+                Compra<br>
+                Segura
+            </span>
+
+        </div>
+
+
+        <!-- Atendimento rápido -->
+        <div class="benefit-item">
+
+            <i class="fa-solid fa-bolt"
+               aria-hidden="true"></i>
+
+            <span>
+                Atendimento<br>
+                Rápido
+            </span>
+
+        </div>
+
+
+        <!-- Melhores ofertas -->
+        <div class="benefit-item">
+
+            <i class="fa-regular fa-star"
+               aria-hidden="true"></i>
+
+            <span>
+                As Melhores<br>
+                Ofertas
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

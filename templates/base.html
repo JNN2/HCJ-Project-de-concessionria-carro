@@ -1,145 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
     <title>{% block title %}HCJ Motors{% endblock %}</title>
-
     <!-- Fontes -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
     <!-- Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- CSS principal -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
     <!-- CSS Cadastro de Veículos -->
     {% if request.endpoint == 'cadastrar_veiculo' %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/cadastro.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/cadastro.css') }}">
     {% endif %}
-
-    <!-- CSS detalhes-veiculo -->
+    <!-- CSS Detalhes do Veículo -->
     {% if request.endpoint == 'detalhes_veiculo' %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/detalhes.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/detalhes.css') }}">
     {% endif %}
-
-    <!-- CSS específico do catálogo -->
-    {% if request.endpoint in ['catalogo', 'resultados_pesquisa'] %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/catalogo.css') }}">
+    <!-- CSS da tela de login -->
+    {% if request.endpoint == 'login' %}
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}">
     {% endif %}
+        <!-- CSS Catálogo e Veículos em Destaque -->
+    {% if request.endpoint in ['home', 'catalogo', 'resultados_pesquisa'] %}
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/catalogo.css') }}">
 
+    {% endif %}
+    <!-- CSS exclusivo da homepage -->
+    {% if request.endpoint == 'home' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    {% endif %}
     <!-- CSS específico dos anúncios do vendedor -->
     {% block extra_css %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/meus_anuncios.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/meus_anuncios.css') }}">
     {% endblock %}
-
 </head>
-
 <body>
-
-    <!-- CABEÇALHO HCJ MOTORS -->
+    <!-- =================================================
+         CABEÇALHO HCJ MOTORS
+         ================================================= -->
     <header class="header">
-
         <div class="container header-content">
-
             <!-- Logo com duas versões -->
-            <a href="/" class="logo">
-
+            <a href="{{ url_for('home') }}" class="logo">
                 <img class="logo-dark"
                      src="{{ url_for('static', filename='images/logo-hcj-white.png') }}"
                      alt="HCJ Motors">
-
                 <img class="logo-light"
                      src="{{ url_for('static', filename='images/logo-hcj-black.png') }}"
                      alt="HCJ Motors">
-
                 <div class="logo-name">
                     <strong>HCJ</strong>
                     <small>2026</small>
                 </div>
-
             </a>
-
-            <!-- Navegação principal -->
+            <!-- =========================================
+                 NAVEGAÇÃO PRINCIPAL
+                 ========================================= -->
             <nav class="navbar" aria-label="Menu principal">
-
-                <!-- Início -->
+                <!-- Início: disponível para todos -->
                 <a href="{{ url_for('home') }}"
                    class="nav-link {% if request.endpoint == 'home' %}active{% endif %}"
                    {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>
-
-                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <i class="fa-solid fa-house"
+                       aria-hidden="true"></i>
                     Início
-
                 </a>
-
-                <!-- Catálogo -->
+                <!-- Catálogo: disponível para todos -->
                 <a href="{{ url_for('catalogo') }}"
-                   class="nav-link {% if request.endpoint == 'catalogo' %}active{% endif %}"
-                   {% if request.endpoint == 'catalogo' %}aria-current="page"{% endif %}>
-
-                    <i class="fa-solid fa-car-side" aria-hidden="true"></i>
+                   class="nav-link {% if request.endpoint in ['catalogo', 'resultados_pesquisa'] %}active{% endif %}"
+                   {% if request.endpoint in ['catalogo', 'resultados_pesquisa'] %}aria-current="page"{% endif %}>
+                    <i class="fa-solid fa-car-side"
+                       aria-hidden="true"></i>
                     Catálogo
-
                 </a>
-
-                <!-- Cadastrar veículo -->
-                <a href="{{ url_for('cadastrar_veiculo') }}"
-                   class="nav-link {% if request.endpoint == 'cadastrar_veiculo' %}active{% endif %}"
-                   {% if request.endpoint == 'cadastrar_veiculo' %}aria-current="page"{% endif %}>
-
-                    <i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
-                    Cadastrar Veículo
-
-                </a>
-
-                <!-- Meus Anúncios -->
-                <a href="{{ url_for('meus_anuncios') }}"
-                   class="nav-link {% if request.endpoint == 'meus_anuncios' %}active{% endif %}"
-                   {% if request.endpoint == 'meus_anuncios' %}aria-current="page"{% endif %}>
-
-                    <i class="fa-solid fa-rectangle-list" aria-hidden="true"></i>
-                    Meus Anúncios
-
-                </a>
-
+                <!-- Opções exclusivas de usuários autenticados -->
+                {% if session.get('usuario_id') %}
+                    <!-- Cadastrar Veículo -->
+                    <a href="{{ url_for('cadastrar_veiculo') }}"
+                       class="nav-link {% if request.endpoint == 'cadastrar_veiculo' %}active{% endif %}"
+                       {% if request.endpoint == 'cadastrar_veiculo' %}aria-current="page"{% endif %}>
+                        <i class="fa-solid fa-circle-plus"
+                           aria-hidden="true"></i>
+                        Cadastrar Veículo
+                    </a>
+                    <!-- Meus Anúncios -->
+                    <a href="{{ url_for('meus_anuncios') }}"
+                       class="nav-link {% if request.endpoint == 'meus_anuncios' %}active{% endif %}"
+                       {% if request.endpoint == 'meus_anuncios' %}aria-current="page"{% endif %}>
+                        <i class="fa-solid fa-rectangle-list"
+                           aria-hidden="true"></i>
+                        Meus Anúncios
+                    </a>
+                {% endif %}
             </nav>
-
-            <!-- Ações -->
+            <!-- =========================================
+                 AÇÕES DO CABEÇALHO
+                 ========================================= -->
             <div class="header-actions">
-
-                <a href="/catalogo"
+                <!-- Pesquisa de veículos -->
+                <a href="{{ url_for('catalogo') }}"
                    class="icon-button"
                    aria-label="Pesquisar veículos">
-
-                    <i class="fa-solid fa-magnifying-glass"></i>
-
+                    <i class="fa-solid fa-magnifying-glass"
+                       aria-hidden="true"></i>
                 </a>
-
+                <!-- Alternar tema -->
                 <button id="theme-toggle"
                         class="icon-button"
                         type="button"
                         aria-label="Alternar tema">
-
-                    <i class="fa-solid fa-moon"></i>
-
+                    <i class="fa-solid fa-moon"
+                       aria-hidden="true"></i>
                 </button>
-
-                <a href="/login" class="login-button">
-                    Entrar
-                </a>
-
+                <!-- Opções exclusivas de usuários não autenticados -->
+                {% if not session.get('usuario_id') %}
+                    <!-- Botão Criar Conta -->
+                    <a href="/cadastrar-usuario"
+                    class="register-button">
+                        <i class="fa-solid fa-user-plus"
+                        aria-hidden="true"></i>
+                        Criar Conta
+                    </a>
+                    <!-- Botão Entrar -->
+                    <a href="/login"
+                    class="login-button">
+                        Entrar
+                    </a>
+                {% endif %}
             </div>
-
         </div>
-
     </header>
-
-    <!-- Conteúdo específico de cada página -->
+    <!-- =================================================
+         CONTEÚDO ESPECÍFICO DE CADA PÁGINA
+         ================================================= -->
     <main>
 
         {% with mensagens = get_flashed_messages(with_categories=true) %}
@@ -149,48 +153,59 @@
         {% endwith %}
 
         {% block content %}
+
         {% endblock %}
-
     </main>
-
-    <!-- Rodapé compartilhado -->
+    <!-- =================================================
+         RODAPÉ COMPARTILHADO
+         ================================================= -->
     <footer class="footer">
-        <p>HCJ Motors 2026 — Realizando seus sonhos</p>
+        <p>
+            HCJ Motors 2026 — Realizando seus sonhos
+        </p>
     </footer>
-
+    <!-- =================================================
+         ARQUIVOS JAVASCRIPT
+         ================================================= -->
     <!-- JavaScript do tema -->
-    <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
-
-    <!-- JavaScript Cadastro veículos -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"
+            defer></script>
+    <!-- JavaScript da Homepage -->
+    {% if request.endpoint == 'home' %}
+    <script src="{{ url_for('static', filename='js/home.js') }}"
+            defer></script>
+    {% endif %}
+    <!-- JavaScript da tela de login -->
+    {% if request.endpoint == 'login' %}
+    <script src="{{ url_for('static', filename='js/login.js') }}"
+            defer></script>
+    {% endif %}
+    <!-- JavaScript Cadastro de Veículos -->
     {% if request.endpoint == 'cadastrar_veiculo' %}
-    <script src="{{ url_for('static', filename='js/cadastro.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/cadastro.js') }}"
+            defer></script>
     {% endif %}
-
-    <!-- JavaScript dos filtros e barra em lista ou card -->
+    <!-- JavaScript do Catálogo -->
     {% if request.endpoint in ['catalogo', 'resultados_pesquisa'] %}
-    <script src="{{ url_for('static', filename='js/catalogo.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/catalogo.js') }}"
+            defer></script>
     {% endif %}
-
-    <!-- JavaScript Anúncios dos vendedores -->
+    <!-- JavaScript dos Anúncios do Vendedor -->
     {% block scripts %}
-    <script src="{{ url_for('static', filename='js/meus_anuncios.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/meus_anuncios.js') }}"
+            defer></script>
     {% endblock %}
-
-    <!-- JavaScript da galeria e contato com vendedor -->
+    <!-- JavaScript da Galeria e Contato com Vendedor -->
     {% if request.endpoint == 'detalhes_veiculo' %}
-
-    <script src="{{ url_for('static', filename='js/detalhes_galeria.js') }}" defer></script>
-
-    <!-- Task #69 — Contato com vendedor -->
-    <script src="{{ url_for('static', filename='js/contato_vendedor.js') }}" defer></script>
-
+    <script src="{{ url_for('static', filename='js/detalhes_galeria.js') }}"
+            defer></script>
+    <script src="{{ url_for('static', filename='js/contato_vendedor.js') }}"
+            defer></script>
     {% endif %}
-
-    <!-- JavaScript de edição de anúncios -->
+    <!-- JavaScript de Edição de Anúncios -->
     {% if request.endpoint == 'editar_anuncio' %}
-        <script src="{{ url_for('static', filename='js/editar_anuncios.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/editar_anuncios.js') }}"
+            defer></script>
     {% endif %}
-
 </body>
-
 </html>
