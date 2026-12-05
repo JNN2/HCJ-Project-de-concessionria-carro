@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
@@ -11,6 +12,7 @@
     <!-- Ícones -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <!-- CSS principal -->
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -27,17 +29,17 @@
     <!-- CSS da tela de login -->
     {% if request.endpoint == 'login' %}
     <link rel="stylesheet"
-        href="{{ url_for('static', filename='css/login.css') }}">
+          href="{{ url_for('static', filename='css/login.css') }}">
     {% endif %}
-        <!-- CSS Catálogo e Veículos em Destaque -->
+    <!-- CSS Catálogo e Veículos em Destaque -->
     {% if request.endpoint in ['home', 'catalogo', 'resultados_pesquisa'] %}
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/catalogo.css') }}">
-
     {% endif %}
     <!-- CSS exclusivo da homepage -->
     {% if request.endpoint == 'home' %}
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/home.css') }}">
     {% endif %}
     <!-- CSS específico dos anúncios do vendedor -->
     {% block extra_css %}
@@ -45,6 +47,7 @@
           href="{{ url_for('static', filename='css/meus_anuncios.css') }}">
     {% endblock %}
 </head>
+
 <body>
     <!-- =================================================
          CABEÇALHO HCJ MOTORS
@@ -123,35 +126,43 @@
                     <i class="fa-solid fa-moon"
                        aria-hidden="true"></i>
                 </button>
-                <!-- Opções exclusivas de usuários não autenticados -->
-                {% if not session.get('usuario_id') %}
+                <!-- =====================================
+                     OPÇÕES DE AUTENTICAÇÃO
+                     ===================================== -->
+                {% if session.get('usuario_id') %}
+                    <!-- Botão Sair: usuário autenticado -->
+                    <form action="/logout"
+                          method="POST"
+                          class="logout-form">
+                        <button type="submit"
+                                class="logout-button">
+                            <i class="fa-solid fa-right-from-bracket"
+                               aria-hidden="true"></i>
+                            Sair
+                        </button>
+                    </form>
+                {% else %}
                     <!-- Botão Criar Conta -->
                     <a href="/cadastrar-usuario"
-                    class="register-button">
+                       class="register-button">
                         <i class="fa-solid fa-user-plus"
-                        aria-hidden="true"></i>
+                           aria-hidden="true"></i>
                         Criar Conta
                     </a>
                     <!-- Botão Entrar -->
                     <a href="/login"
-                    class="login-button">
+                       class="login-button">
                         Entrar
                     </a>
                 {% endif %}
             </div>
         </div>
     </header>
+    
     <!-- =================================================
          CONTEÚDO ESPECÍFICO DE CADA PÁGINA
          ================================================= -->
     <main>
-
-        {% with mensagens = get_flashed_messages(with_categories=true) %}
-            {% for categoria, mensagem in mensagens %}
-                <p class="mensagem_sucesso">{{ mensagem }}</p>
-            {% endfor %}
-        {% endwith %}
-
         {% block content %}
 
         {% endblock %}
@@ -164,6 +175,7 @@
             HCJ Motors 2026 — Realizando seus sonhos
         </p>
     </footer>
+
     <!-- =================================================
          ARQUIVOS JAVASCRIPT
          ================================================= -->

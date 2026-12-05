@@ -285,6 +285,39 @@ img {
     color: #FFF;
     border-color: var(--primary);
 }
+/* BOTÃO SAIR */
+
+.logout-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 8px 19px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.logout-button:hover {
+    background: var(--primary-hover);
+}
+
+.logout-button i {
+    font-size: 13px;
+}
 
 /* 09. RODAPÉ COM LINHAS DECORATIVAS */
 
