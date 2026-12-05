@@ -142,6 +142,12 @@
     <!-- Conteúdo específico de cada página -->
     <main>
 
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% for categoria, mensagem in mensagens %}
+                <p class="mensagem_sucesso">{{ mensagem }}</p>
+            {% endfor %}
+        {% endwith %}
+
         {% block content %}
         {% endblock %}
 
