@@ -1,4 +1,4 @@
-from flask import render_template, request
+from flask import render_template, request, redirect, url_for, flash
 import csv
 import os
 from werkzeug.security import generate_password_hash
@@ -49,7 +49,8 @@ def cadastrar_usuario():
                     escritor = csv.writer(arquivo)
 
                     escritor.writerow([id_usuario(), nome, telefone, idade, email.lower(), generate_password_hash(senha)])
-            sucesso = "Cadastro realizado com sucesso!"
+            flash("Cadastro realizado com sucesso!", "success")
+            return redirect(url_for("home"))
 
     return render_template(
         "cadastrar_usuario.html",
