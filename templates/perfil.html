@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Meu Perfil | HCJ Motors{% endblock %}
+
+{% block extra_css %}{% endblock %}
+{% block scripts %}{% endblock %}
+
+{% block content %}
+<section class="perfil_usuario">
+    <div class="container">
+        <h1>Meu Perfil</h1>
+        <p>Informações da minha conta</p>
+
+        <div class="dados_usuario">
+            <h2>Dados pessoais</h2>
+            <p><strong>Nome:</strong> {{ session.get('usuario_nome') }}</p>
+            <p><strong>Email:</strong> {{ session.get('usuario_email') }}</p>
+            <p><strong>Telefone:</strong> {{ telefone }}</p>
+            <p><strong>Idade:</strong> {{ idade }}</p>
+        </div>
+
+        <div class="acoes_perfil">
+            <h2>Meus anúncios</h2>
+            <p>Veja os veículos que você anunciou.</p>
+            <a href="{{ url_for('meus_anuncios') }}">Ver meus anúncios</a>
+            <a href="{{ url_for('cadastrar_veiculo') }}">Cadastrar veículo</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
