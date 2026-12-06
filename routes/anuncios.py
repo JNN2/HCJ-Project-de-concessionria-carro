@@ -5,12 +5,13 @@ from services.sessao import login_obrigatorio
 
 @login_obrigatorio
 def alterar_status(anuncio_id):
-    # Recupera o usuário autenticado
     usuario_id = session.get("usuario_id")
-    # Recebe o novo status
     dados = request.get_json(silent=True)
-    status = dados.get("status") if isinstance(dados, dict) else None
-    # Valida o status
+    status = (
+        dados.get("status")
+        if isinstance(dados, dict)
+        else None
+    )
     if status not in ("ativo", "pausado"):
         return jsonify(
             sucesso=False,
@@ -28,18 +29,19 @@ def alterar_status(anuncio_id):
             sucesso=False,
             mensagem="Não foi possível atualizar o anúncio."
         ), 500
-    # Anúncio inexistente
+
     if resultado == "nao_encontrado":
         return jsonify(
             sucesso=False,
             mensagem="Anúncio não encontrado."
         ), 404
-    # Usuário sem autorização
+
     if resultado == "proibido":
         return jsonify(
             sucesso=False,
             mensagem="Você não pode alterar este anúncio."
         ), 403
+
     return jsonify(
         sucesso=True,
         status=status

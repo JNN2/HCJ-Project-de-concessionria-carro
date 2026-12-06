@@ -13,10 +13,6 @@ Meus Anúncios | HCJ Motors
                 <h1>Meus <span>Anúncios</span></h1>
                 <p>Consulte e gerencie seus veículos publicados.</p>
             </div>
-
-            <a href="{{ url_for('cadastrar_veiculo') }}" class="novo-anuncio">
-                Novo anúncio
-            </a>
         </header>
 
         <div class="anuncios-resumo">
@@ -32,7 +28,7 @@ Meus Anúncios | HCJ Motors
                 <div class="anuncio-info">
                     <h2>{{ anuncio.marca }} {{ anuncio.modelo }}</h2>
                     <p>{{ anuncio.ano }} · {{ anuncio.quilometragem }} km</p>
-                    <strong>R$ {{ anuncio.preco }}</strong>
+                    <strong>R$ {{ formatar_preco(anuncio.preco) }}</strong>
                     <span class="anuncio-status">
                         {{ anuncio.status|capitalize }}
                     </span>

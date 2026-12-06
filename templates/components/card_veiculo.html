@@ -1,0 +1,19 @@
+<!-- CARD DE VEÍCULO -->
+<article class="veiculo-card">
+    <div class="veiculo-imagem">
+        {% if veiculo.imagem %}
+            <img src="{{ url_for('static', filename='images/' ~ veiculo.imagem) }}" alt="{{ veiculo.marca }} {{ veiculo.modelo }}" loading="lazy">
+        {% else %}
+            <span>Imagem indisponível</span>
+        {% endif %}
+    </div>
+    <div class="veiculo-info">
+        <h3> {{ veiculo.marca }} {{ veiculo.modelo }}</h3>
+        <p>{{ veiculo.ano }} • {{ veiculo.combustivel }} • {{ veiculo.transmissao }}
+        </p>
+        <p class="veiculo-preco">R$ {{ formatar_preco(veiculo.preco) }}</p>
+        <a href="{{ url_for('detalhes_veiculo', id=veiculo.id) }}">
+            Ver detalhes
+        </a>
+    </div>
+</article>
