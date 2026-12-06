@@ -1,0 +1,108 @@
+.editar_dados_pessoais {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 50px 20px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.editar_dados_pessoais_container {
+    width: 100%;
+    max-width: 460px;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.editar_dados_pessoais_container h1 {
+    margin-bottom: 30px;
+    color: var(--text);
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+.formulario_editar_dados {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.formulario_editar_dados h2 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 1.1rem;
+}
+
+.formulario_editar_dados label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.formulario_editar_dados input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+.formulario_editar_dados input:focus {
+    border-color: var(--primary);
+}
+
+.botao_editar_dados {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.botao_editar_dados:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.mensagem_erro {
+    color: #b42318;
+    background: #fee4e2;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.mensagem_sucesso {
+    color: #067647;
+    background: #d1fadf;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 700px) {
+    .editar_dados_pessoais {
+        padding: 30px 15px;
+    }
+
+    .editar_dados_pessoais_container {
+        padding: 25px 18px;
+    }
+
+    .editar_dados_pessoais_container h1 {
+        font-size: 1.5rem;
+    }
+}
