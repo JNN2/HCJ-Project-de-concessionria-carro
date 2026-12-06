@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/editar_dados.css') }}">
+{% endblock %}
+{% block title %}
+Editar Dados Pessoais | HCJ Motors
+{% endblock %}
+{% block content %}
+
+<section class="editar_dados_pessoais">
+    <div class="editar_dados_pessoais_container">
+
+        <h1>Editar Dados Pessoais</h1>
+
+        {% if erro %}
+            <p class="mensagem_erro">{{ erro }}</p>
+        {% endif %}
+
+        {% if sucesso %}
+            <p class="mensagem_sucesso">{{ sucesso }}</p>
+        {% endif %}
+
+        <form class="formulario_editar_dados" method="post" novalidate>
+
+            <h2>Informações pessoais</h2>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="{{ email }}" required>
+            <label for="telefone">Telefone</label>
+            <input id="telefone" type="tel" name="telefone" value="{{ telefone }}" required>
+
+            <h2>Alterar senha</h2>
+            <label for="senha_atual">Senha atual</label>
+            <input id="senha_atual" type="password" name="senha_atual" placeholder="Digite sua senha atual">
+            <label for="nova_senha">Nova senha</label>
+            <input id="nova_senha" type="password" name="nova_senha" placeholder="Digite sua nova senha">
+            <label for="confirmar_senha">Confirmar nova senha</label>
+            <input id="confirmar_senha" type="password" name="confirmar_senha" placeholder="Confirme sua nova senha">
+            <button class="botao_editar_dados" type="submit">
+                Salvar alterações
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
