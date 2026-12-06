@@ -3,15 +3,13 @@ import json
 from flask import (render_template, request, session, jsonify, redirect, abort, current_app)
 from services.validacoes import ( CAMPOS, validar_dados, formatar_preco_csv)
 from services.anuncios import (atualizar_anuncio, verificar_proprietario)
+from services.sessao import login_obrigatorio
 
 
+@login_obrigatorio
 def editar_anuncio(id, carregar_veiculos):
-    # Verifica a autenticação.
+    # Recupera o usuário autenticado
     usuario_id = session.get("usuario_id")
-    if not usuario_id:
-        if request.method == "GET":
-            return redirect("/login")
-        return jsonify(sucesso=False, mensagem="Faça login para editar o anúncio."), 401
     # GET: carrega o formulário de edição.
     if request.method == "GET":
         try:

@@ -3,6 +3,7 @@ from flask import (jsonify, render_template, request, session, current_app)
 from services.anuncios import salvar_anuncio
 from services.imagens import ( validar_fotos, salvar_fotos, remover_fotos)
 from services.validacoes import (CAMPOS, validar_dados, formatar_preco_csv)
+from services.sessao import login_obrigatorio
 
 def resposta_cadastro(sucesso, mensagem, status, erros=None, anuncio_id=None):
     """Padroniza as respostas do cadastro."""
@@ -17,14 +18,13 @@ def resposta_cadastro(sucesso, mensagem, status, erros=None, anuncio_id=None):
     return jsonify(resposta), status
 
 
+@login_obrigatorio
 def cadastrar_veiculo():
-    # GET: apresenta o formulário.
+    # GET: apresenta o formulário
     if request.method == "GET":
         return render_template("cadastrar_veiculo.html")
-    # POST: verifica a autenticação.
+    # Recupera o usuário autenticado
     usuario_id = session.get("usuario_id")
-    if not usuario_id:
-        return resposta_cadastro(False, "Faça login para cadastrar um anúncio.", 401 )
     # Recebe os dados do formulário.
     dados = { campo: request.form.get(campo, "").strip()
         for campo in CAMPOS
