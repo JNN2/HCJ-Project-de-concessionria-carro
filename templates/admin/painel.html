@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+HCJ Motors | Administração
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+{% endblock %}
+
+{% block content %}
+<!-- =====================================================
+    PAINEL ADMINISTRATIVO
+===================================================== -->
+<section class="admin-layout container">
+    <!-- MENU LATERAL -->
+    {% include "admin/navegacao.html" %}
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="admin-conteudo" id="visao-geral">
+        <!-- CABEÇALHO -->
+        <div class="admin-cabecalho">
+            <div>
+                <span class="admin-identificacao">Área Administrativa</span>
+                <h1>Painel administrativo</h1>
+                <p>Gerencie os usuários e anúncios da plataforma HCJ Motors.</p>
+            </div>
+
+            <div class="admin-perfil">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong>Administrador</strong>
+                    <span>Painel de gerenciamento</span>
+                </div>
+            </div>
+        </div>
+        <!-- =================================================
+            INDICADORES
+        ================================================= -->
+        <div class="admin-indicadores">
+            <!-- USUÁRIOS -->
+            <article class="admin-indicador">
+                <div class="admin-indicador-icone">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <span>Usuários cadastrados</span>
+                <strong>{{ total_usuarios | default('—') }}</strong>
+            </article>
+            <!-- ANÚNCIOS -->
+            <article class="admin-indicador">
+                <div class="admin-indicador-icone">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <span>Total de anúncios</span>
+                <strong>{{ total_anuncios | default('—') }}</strong>
+            </article>
+            <!-- ANÚNCIOS ATIVOS -->
+            <article class="admin-indicador">
+                <div class="admin-indicador-icone indicador-ativo">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <span>Anúncios ativos</span>
+                <strong>{{ anuncios_ativos | default('—') }}</strong>
+            </article>
+            <!-- ANÚNCIOS PAUSADOS -->
+            <article class="admin-indicador">
+                <div class="admin-indicador-icone indicador-pausado">
+                    <i class="fa-solid fa-circle-pause"></i>
+                </div>
+                <span>Anúncios pausados</span>
+                <strong>{{ anuncios_pausados | default('—') }}</strong>
+            </article>
+        </div>
+        <!-- =================================================
+            MÓDULOS ADMINISTRATIVOS
+        ================================================= -->
+        <section class="admin-modulos">
+            <div class="admin-secao-titulo">
+                <h2>Módulos administrativos</h2>
+                <p>Selecione o módulo que deseja acessar.</p>
+            </div>
+
+            <div class="admin-modulos-grid">
+                <!-- MÓDULO DE USUÁRIOS -->
+                <article class="admin-modulo" id="modulo-usuarios">
+                    <div class="admin-modulo-icone">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3>Gerenciar usuários</h3>
+                    <p>Acompanhe e gerencie os usuários cadastrados na plataforma.</p>
+                    <button type="button" class="btn btn-primary" disabled>
+                        Acessar usuários
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+                <!-- MÓDULO DE ANÚNCIOS -->
+                <article class="admin-modulo" id="modulo-anuncios">
+                    <div class="admin-modulo-icone">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3>Gerenciar anúncios</h3>
+                    <p>Acompanhe os veículos anunciados e seus respectivos status.</p>
+                    <button type="button" class="btn btn-primary" disabled>
+                        Acessar anúncios
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+            </div>
+        </section>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}
