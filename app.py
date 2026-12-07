@@ -8,6 +8,7 @@ from routes.api_veiculos import registrar_rotas_api_veiculos
 # Rotas de autenticação
 from routes.login import registrar_rotas_login
 from routes.cadastro_usuario import registrar_rotas_cadastro_usuario
+from routes.perfil import registrar_rotas_perfil
 # Rotas de gerenciamento de anúncios
 from routes.cadastro import registrar_rotas_cadastro
 from routes.anuncios import registrar_rotas_anuncios
@@ -32,11 +33,14 @@ app.config["MAX_CONTENT_LENGTH"] = 42 * 1024 * 1024
 # =====================================================
 app.jinja_env.globals.update(formatar_preco=formatar_preco)
 
+
 @app.context_processor
 def disponibilizar_endpoints():
     return {
         "endpoints_disponiveis": app.view_functions
     }
+
+
 # =====================================================
 # REGISTRO DAS ROTAS PÚBLICAS
 # =====================================================
@@ -49,6 +53,7 @@ registrar_rotas_api_veiculos(app)
 # =====================================================
 registrar_rotas_login(app)
 registrar_rotas_cadastro_usuario(app)
+registrar_rotas_perfil(app)
 # =====================================================
 # REGISTRO DAS ROTAS DE ANÚNCIOS
 # =====================================================
