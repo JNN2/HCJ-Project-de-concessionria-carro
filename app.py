@@ -16,6 +16,8 @@ from routes.editar_anuncio import registrar_rotas_editar_anuncio
 # Serviços
 from services.veiculos import (carregar_veiculos, formatar_preco)
 
+from routes.editar_dados import registrar_rotas_editar_dados
+
 # =====================================================
 # CONFIGURAÇÃO DA APLICAÇÃO
 # =====================================================
@@ -48,6 +50,7 @@ registrar_rotas_api_veiculos(app)
 # REGISTRO DAS ROTAS DE AUTENTICAÇÃO
 # =====================================================
 registrar_rotas_login(app)
+registrar_rotas_editar_dados(app)
 registrar_rotas_cadastro_usuario(app)
 # =====================================================
 # REGISTRO DAS ROTAS DE ANÚNCIOS
