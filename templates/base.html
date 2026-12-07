@@ -130,6 +130,15 @@
                      OPÇÕES DE AUTENTICAÇÃO
                      ===================================== -->
                 {% if session.get('usuario_id') %}
+                    <!-- Perfil do usuário -->
+                    <a href="{{ url_for('perfil') }}"
+                       class="icon-button {% if request.endpoint == 'perfil' %}active{% endif %}"
+                       aria-label="Meu perfil"
+                       title="Meu perfil"
+                       {% if request.endpoint == 'perfil' %}aria-current="page"{% endif %}>
+                        <i class="fa-solid fa-user"
+                           aria-hidden="true"></i>
+                    </a>
                     <!-- Botão Sair: usuário autenticado -->
                     <form action="/logout"
                           method="POST"

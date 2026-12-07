@@ -1,4 +1,4 @@
-from flask import (Flask, abort, jsonify, render_template, request)
+from flask import (Flask, abort, jsonify, redirect, render_template, request, session, url_for)
 from routes.cadastro import registrar_rotas_cadastro
 from routes.anuncios import registrar_rotas_anuncios
 from routes.cadastro_usuario import registrar_rotas_cadastro_usuario
@@ -92,6 +92,30 @@ def disponibilizar_endpoints():
 @app.route("/")
 def home():
     return render_template("home.html")
+
+
+@app.route("/perfil")
+def perfil():
+    usuario_id = session.get("usuario_id")
+    if not usuario_id:
+        return redirect(url_for("login"))
+
+    caminho = os.path.join(os.path.dirname(__file__), "data", "usuarios.csv")
+    with open(caminho, "r", encoding="utf-8-sig", newline="") as arquivo:
+        usuario = None
+        for registro in csv.DictReader(arquivo):
+            if str(registro["id_usuario"]) == str(usuario_id):
+                usuario = registro
+                break
+
+    if usuario is None:
+        abort(404)
+
+    return render_template(
+        "perfil.html",
+        telefone=usuario["telefone"],
+        idade=usuario["idade"]
+    )
 
 
 # Catálogo de veículos

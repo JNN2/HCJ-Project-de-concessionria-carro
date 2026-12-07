@@ -224,7 +224,8 @@ img {
     transition: color var(--transition), border-color var(--transition);
 }
 
-.icon-button:hover {
+.icon-button:hover,
+.icon-button.active {
     color: var(--primary);
     border-color: var(--border);
 }
