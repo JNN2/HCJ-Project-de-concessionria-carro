@@ -93,6 +93,17 @@
     border: 1px solid var(--border);
 }
 
+.formulario_editar_dados input.campo_invalido {
+    border-color: #b42318;
+}
+
+.erro_campo {
+    color: #b42318;
+    font-size: 13px;
+    margin-top: -8px;
+    margin-bottom: 5px;
+}
+
 @media (max-width: 700px) {
     .editar_dados_pessoais {
         padding: 30px 15px;
