@@ -75,7 +75,8 @@ def cadastrar_usuario():
                     telefone,
                     idade,
                     email,
-                    generate_password_hash(senha)
+                    generate_password_hash(senha),
+                    "comum"
                 ])
             # Limpa os dados anteriores da sessão
             session.clear()

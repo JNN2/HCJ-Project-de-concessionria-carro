@@ -15,6 +15,9 @@ from routes.meus_anuncios import registrar_rotas_meus_anuncios
 from routes.editar_anuncio import registrar_rotas_editar_anuncio
 # Serviços
 from services.veiculos import (carregar_veiculos, formatar_preco)
+# Admin
+from routes.admin import registrar_rotas_admin
+from services.sessao import administrador_autorizado
 
 # =====================================================
 # CONFIGURAÇÃO DA APLICAÇÃO
@@ -30,7 +33,10 @@ app.config["MAX_CONTENT_LENGTH"] = 42 * 1024 * 1024
 # =====================================================
 # FUNÇÕES DISPONÍVEIS NOS TEMPLATES
 # =====================================================
-app.jinja_env.globals.update(formatar_preco=formatar_preco)
+app.jinja_env.globals.update(
+    formatar_preco=formatar_preco,
+    administrador_autorizado=administrador_autorizado
+)
 
 @app.context_processor
 def disponibilizar_endpoints():
@@ -56,6 +62,10 @@ registrar_rotas_cadastro(app)
 registrar_rotas_anuncios(app)
 registrar_rotas_meus_anuncios(app, carregar_veiculos)
 registrar_rotas_editar_anuncio(app, carregar_veiculos)
+# =====================================================
+# REGISTRO DAS ROTAS ADMIN
+# =====================================================
+registrar_rotas_admin(app)
 # =====================================================
 # EXECUÇÃO DA APLICAÇÃO
 # =====================================================
