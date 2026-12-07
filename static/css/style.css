@@ -32,7 +32,8 @@
 
 /* 02. TEMAS (dark é o padrão caso o atributo não exista) */
 
-:root, [data-theme="dark"] {
+:root,
+[data-theme="dark"] {
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
     --card: var(--card-dark);
@@ -54,7 +55,9 @@
 
 /* 03. BASE */
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -76,7 +79,8 @@ a {
     text-decoration: none;
 }
 
-button, input {
+button,
+input {
     font: inherit;
 }
 
@@ -98,6 +102,7 @@ img {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
+
 /* 04. CABEÇALHO FIXO */
 
 .header {
@@ -108,6 +113,7 @@ img {
     background: var(--header-bg);
     border-bottom: 1px solid var(--border);
 }
+
 .header-content {
     min-height: var(--header-height);
     display: flex;
@@ -129,11 +135,13 @@ img {
     object-fit: contain;
 }
 
-.logo-dark, .logo-light {
+.logo-dark,
+.logo-light {
     display: none;
 }
 
-:root .logo-dark, [data-theme="dark"] .logo-dark {
+:root .logo-dark,
+[data-theme="dark"] .logo-dark {
     display: block;
 }
 
@@ -174,7 +182,8 @@ img {
     gap: 24px;
 }
 
-.navbar a, .navbar .nav-link {
+.navbar a,
+.navbar .nav-link {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -190,11 +199,14 @@ img {
     font-size: 13px;
 }
 
-.navbar a:hover, .navbar a.active, .navbar .nav-link.active {
+.navbar a:hover,
+.navbar a.active,
+.navbar .nav-link.active {
     color: var(--primary);
 }
 
-.navbar a.active::after, .navbar .nav-link.active::after {
+.navbar a.active::after,
+.navbar .nav-link.active::after {
     content: '';
     position: absolute;
     height: 2px;
@@ -224,7 +236,8 @@ img {
     transition: color var(--transition), border-color var(--transition);
 }
 
-.icon-button:hover {
+.icon-button:hover,
+.icon-button.active {
     color: var(--primary);
     border-color: var(--border);
 }
@@ -277,7 +290,7 @@ img {
 .btn-outline {
     border-color: currentColor;
     color: inherit;
-    background: rgba(0,0,0,.08);
+    background: rgba(0, 0, 0, .08);
 }
 
 .btn-outline:hover {
@@ -285,6 +298,7 @@ img {
     color: #FFF;
     border-color: var(--primary);
 }
+
 /* BOTÃO SAIR */
 
 .logout-form {
@@ -337,7 +351,8 @@ img {
     font-size: 11px;
 }
 
-.footer p::before, .footer p::after {
+.footer p::before,
+.footer p::after {
     content: '';
     display: block;
     width: 42px;
@@ -358,7 +373,8 @@ img {
         gap: 20px;
     }
 
-    .navbar a, .navbar .nav-link {
+    .navbar a,
+    .navbar .nav-link {
         min-height: 40px;
     }
 }
@@ -391,7 +407,8 @@ img {
         overflow-x: auto;
     }
 
-    .navbar a, .navbar .nav-link {
+    .navbar a,
+    .navbar .nav-link {
         font-size: 10px;
         gap: 4px;
     }
@@ -406,14 +423,18 @@ img {
         gap: 8px;
     }
 
-    .footer p::before, .footer p::after {
+    .footer p::before,
+    .footer p::after {
         width: 24px;
     }
 }
 
 /* 12. ACESSIBILIDADE */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
@@ -435,15 +456,18 @@ img {
     font-weight: 700;
     white-space: nowrap;
 }
+
 .register-button:hover {
     background: var(--primary);
     color: #fff;
 }
+
 @media (max-width: 600px) {
     .register-button {
         padding: 8px 10px;
         font-size: 10px;
     }
+
     .register-button i {
         display: none;
     }
