@@ -24,17 +24,37 @@ Editar Dados Pessoais | HCJ Motors
 
             <h2>Informações pessoais</h2>
             <label for="email">Email</label>
-            <input id="email" type="email" name="email" value="{{ email }}" required>
+            <input id="email" type="email" name="email" value="{{ email }}" required
+                class="{% if erros and erros.email %}campo_invalido{% endif %}">
+            {% if erros and erros.email %}
+                <p class="erro_campo">{{ erros.email }}</p>
+            {% endif %}
             <label for="telefone">Telefone</label>
-            <input id="telefone" type="tel" name="telefone" value="{{ telefone }}" required>
+            <input id="telefone" type="tel" name="telefone" value="{{ telefone }}" required
+                class="{% if erros and erros.telefone %}campo_invalido{% endif %}">
+            {% if erros and erros.telefone %}
+                <p class="erro_campo">{{ erros.telefone }}</p>
+            {% endif %}
 
             <h2>Alterar senha</h2>
             <label for="senha_atual">Senha atual</label>
-            <input id="senha_atual" type="password" name="senha_atual" placeholder="Digite sua senha atual">
+            <input id="senha_atual" type="password" name="senha_atual" placeholder="Digite sua senha atual"
+            class="{% if erros and erros.senha_atual %}campo_invalido{% endif %}">
+            {% if erros and erros.senha_atual %}
+                <p class="erro_campo">{{ erros.senha_atual }}</p>
+            {% endif %}
             <label for="nova_senha">Nova senha</label>
-            <input id="nova_senha" type="password" name="nova_senha" placeholder="Digite sua nova senha">
+            <input id="nova_senha" type="password" name="nova_senha" placeholder="Digite sua nova senha"
+            class="{% if erros and erros.nova_senha %}campo_invalido{% endif %}">
+            {% if erros and erros.nova_senha %}
+                <p class="erro_campo">{{ erros.nova_senha }}</p>
+            {% endif %}
             <label for="confirmar_senha">Confirmar nova senha</label>
-            <input id="confirmar_senha" type="password" name="confirmar_senha" placeholder="Confirme sua nova senha">
+            <input id="confirmar_senha" type="password" name="confirmar_senha" placeholder="Confirme sua nova senha"
+            class="{% if erros and erros.confirmar_senha %}campo_invalido{% endif %}">
+            {% if erros and erros.confirmar_senha %}
+                <p class="erro_campo">{{ erros.confirmar_senha }}</p>
+            {% endif %}
             <button class="botao_editar_dados" type="submit">
                 Salvar alterações
             </button>
