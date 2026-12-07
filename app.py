@@ -8,6 +8,7 @@ from routes.api_veiculos import registrar_rotas_api_veiculos
 # Rotas de autenticação
 from routes.login import registrar_rotas_login
 from routes.cadastro_usuario import registrar_rotas_cadastro_usuario
+from routes.perfil import registrar_rotas_perfil
 # Rotas de gerenciamento de anúncios
 from routes.cadastro import registrar_rotas_cadastro
 from routes.anuncios import registrar_rotas_anuncios
@@ -49,6 +50,7 @@ registrar_rotas_api_veiculos(app)
 # =====================================================
 registrar_rotas_login(app)
 registrar_rotas_cadastro_usuario(app)
+registrar_rotas_perfil(app)
 # =====================================================
 # REGISTRO DAS ROTAS DE ANÚNCIOS
 # =====================================================
