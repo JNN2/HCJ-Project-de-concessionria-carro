@@ -33,11 +33,14 @@ HCJ Motors | Administração
                 </div>
 
                 <div>
-                    <strong>Administrador</strong>
+                    <strong>{{ session.get('usuario_nome', 'Administrador') }}</strong>
                     <span>Painel de gerenciamento</span>
                 </div>
             </div>
         </div>
+        {% if erro %}
+            <p role="alert" class="admin-erro">{{ erro }}</p>
+        {% endif %}
         <!-- =================================================
             INDICADORES
         ================================================= -->

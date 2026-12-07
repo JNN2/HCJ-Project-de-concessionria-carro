@@ -321,3 +321,14 @@
         padding: 20px;
     }
 }
+
+/* MENSAGENS DE ERRO */
+.admin-erro {
+    padding: 16px;
+    margin-bottom: 24px;
+    background: rgba(225, 6, 0, 0.10);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+}
