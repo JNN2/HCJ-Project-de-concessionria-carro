@@ -1,0 +1,39 @@
+<!-- ====================== MENU DO PERFIL ============================ -->
+<div class="menu-perfil" id="menu-perfil">
+    <!-- Botão de abertura -->
+    <button type="button" class="perfil-toggle" id="perfil-toggle" aria-label="Abrir menu do perfil" aria-expanded="false" aria-controls="perfil-dropdown">
+        <div class="perfil-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <i class="fa-solid fa-chevron-down perfil-seta"></i>
+    </button>
+
+    <!-- Menu suspenso -->
+    <div class="perfil-dropdown" id="perfil-dropdown" hidden>
+        <!-- Identificação do usuário -->
+        <div class="perfil-identificacao">
+            <div class="perfil-avatar-grande">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="perfil-informacoes">
+                <strong>{{ session.get('usuario_nome') or 'Usuário' }}</strong>
+                <span>Minha conta</span>
+            </div>
+        </div>
+        <div class="perfil-divisor"></div>
+        <!-- Meu Perfil -->
+        <a href="/perfil" class="perfil-item">
+            <i class="fa-regular fa-user"></i>
+            Meu Perfil
+        </a>
+        <div class="perfil-divisor"></div>
+        <!-- Encerrar sessão -->
+        <form action="{{ url_for('logout') }}" method="POST" class="perfil-logout">
+            <button type="submit" class="perfil-item perfil-sair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Sair
+            </button>
+        </form>
+    </div>
+</div>

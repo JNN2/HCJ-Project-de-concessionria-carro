@@ -105,24 +105,16 @@
                 <button id="theme-toggle" class="icon-button" type="button" aria-label="Alternar tema">
                     <i class="fa-solid fa-moon" aria-hidden="true"></i>
                 </button>
-                <!-- =====================================
-                     OPÇÕES DE AUTENTICAÇÃO
-                     ===================================== -->
+                <!-- OPÇÕES DE AUTENTICAÇÃO -->
                 {% if session.get('usuario_id') %}
-                    <!-- Botão Sair -->
-                    <form action="{{ url_for('logout') }}" method="POST" class="logout-form">
-                        <button type="submit" class="logout-button">
-                            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
-                            Sair
-                        </button>
-                    </form>
+                    {% include "components/menu_perfil.html" %}
                 {% else %}
-                    <!-- Botão Criar Conta -->
-                    <a href="/cadastrar-usuario" class="register-button">
+                    <!-- Criar conta -->
+                    <a href="/cadastrar-usuario"class="register-button">
                         <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
                         Criar Conta
                     </a>
-                    <!-- Botão Entrar -->
+                    <!-- Entrar -->
                     <a href="/login" class="login-button">
                         Entrar
                     </a>
@@ -180,5 +172,10 @@
     {% if request.endpoint == 'editar_anuncio' %}
     <script src="{{ url_for('static', filename='js/editar_anuncios.js') }}" defer></script>
     {% endif %}
+    <!-- JavaScript do menu de perfil -->
+    {% if session.get('usuario_id') %}
+    <script src="{{ url_for('static', filename='js/menu_perfil.js') }}" defer></script>
+    {% endif %}
+    
 </body>
 </html>

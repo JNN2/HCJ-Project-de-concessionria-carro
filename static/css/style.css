@@ -273,61 +273,24 @@ img {
 .btn-primary:hover {
     background: var(--primary-hover);
 }
-
 .btn-outline {
     border-color: currentColor;
     color: inherit;
     background: rgba(0,0,0,.08);
 }
-
 .btn-outline:hover {
     background: var(--primary);
     color: #FFF;
     border-color: var(--primary);
 }
-/* BOTÃO SAIR */
-
-.logout-form {
-    display: inline-flex;
-    margin: 0;
-}
-
-.logout-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 34px;
-    padding: 8px 19px;
-    border: none;
-    border-radius: var(--radius-pill);
-    background: var(--primary);
-    color: #FFFFFF;
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color var(--transition);
-}
-
-.logout-button:hover {
-    background: var(--primary-hover);
-}
-
-.logout-button i {
-    font-size: 13px;
-}
 
 /* 09. RODAPÉ COM LINHAS DECORATIVAS */
-
 .footer {
     padding: 22px 12px;
     background: var(--bg);
     color: var(--text-muted-current);
     text-align: center;
 }
-
 .footer p {
     display: flex;
     align-items: center;
@@ -336,7 +299,6 @@ img {
     margin: 0;
     font-size: 11px;
 }
-
 .footer p::before, .footer p::after {
     content: '';
     display: block;
@@ -344,73 +306,21 @@ img {
     height: 1px;
     background: var(--border);
 }
-
 @media (max-width: 900px) {
     .header-content {
         flex-wrap: wrap;
         padding-top: 8px;
         gap: 10px;
     }
-
     .navbar {
         order: 3;
         width: 100%;
         gap: 20px;
     }
-
     .navbar a, .navbar .nav-link {
         min-height: 40px;
     }
 }
-
-@media (max-width: 600px) {
-    .container {
-        width: 92%;
-    }
-
-    .logo img {
-        width: 48px;
-        height: 45px;
-    }
-
-    .logo-name strong {
-        font-size: 19px;
-    }
-
-    .header-actions {
-        gap: 4px;
-    }
-
-    .login-button {
-        padding: 8px 13px;
-    }
-
-    .navbar {
-        justify-content: space-between;
-        gap: 8px;
-        overflow-x: auto;
-    }
-
-    .navbar a, .navbar .nav-link {
-        font-size: 10px;
-        gap: 4px;
-    }
-
-    .btn {
-        padding: 10px 14px;
-        font-size: 11px;
-    }
-
-    .footer p {
-        font-size: 10px;
-        gap: 8px;
-    }
-
-    .footer p::before, .footer p::after {
-        width: 24px;
-    }
-}
-
 /* 12. ACESSIBILIDADE */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -419,7 +329,6 @@ img {
         animation-duration: .01ms !important;
     }
 }
-
 /* Cadastro de usuário */
 .register-button {
     display: inline-flex;
@@ -439,12 +348,202 @@ img {
     background: var(--primary);
     color: #fff;
 }
+/* ============================MENU DO PERFIL================== */
+/* 01. CONTAINER */
+.menu-perfil {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+/* 02. BOTÃO DO PERFIL */
+.perfil-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+}
+.perfil-avatar,
+.perfil-avatar-grande {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+.perfil-avatar {
+    width: 36px;
+    height: 36px;
+    color: var(--text);
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+.perfil-toggle:hover .perfil-avatar {
+    border-color: var(--primary);
+}
+.perfil-seta {
+    font-size: 10px;
+    color: var(--text-muted-current);
+    transition: transform 0.2s ease;
+}
+.perfil-toggle[aria-expanded="true"] .perfil-seta {
+    transform: rotate(180deg);
+}
+/* 03. MENU SUSPENSO */
+.perfil-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    z-index: 2000;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+.perfil-dropdown[hidden] {
+    display: none;
+}
+/* 04. IDENTIFICAÇÃO DO USUÁRIO */
+.perfil-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+}
+.perfil-avatar-grande {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    color: var(--primary);
+    font-size: 19px;
+}
+.perfil-informacoes {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+.perfil-informacoes strong {
+    overflow: hidden;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.perfil-informacoes span {
+    color: var(--text-muted-current);
+    font-size: 12px;
+}
+/* 05. DIVISORES */
+.perfil-divisor {
+    height: 1px;
+    margin: 7px 0;
+    background: var(--border);
+}
+/* 06. OPÇÕES DO MENU */
+.perfil-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+.perfil-item i {
+    width: 18px;
+    color: var(--text-muted-current);
+    font-size: 15px;
+    text-align: center;
+}
+.perfil-item:hover {
+    background: var(--card);
+}
+.perfil-item:hover i {
+    color: var(--primary);
+}
+/* 07. BOTÃO SAIR */
+.perfil-logout {
+    margin: 0;
+}
+.perfil-sair,
+.perfil-sair i {
+    color: var(--primary);
+}
+.perfil-sair:hover {
+    background: rgba(225, 6, 0, 0.10);
+}
+/* RESPONSIVIDADE — TELAS ATÉ 600PX */
 @media (max-width: 600px) {
+    .container {
+        width: 92%;
+    }
+    .logo img {
+        width: 48px;
+        height: 45px;
+    }
+    .logo-name strong {
+        font-size: 19px;
+    }
+    .header-actions {
+        gap: 4px;
+    }
+    .login-button {
+        padding: 8px 13px;
+    }
+    .navbar {
+        justify-content: space-between;
+        gap: 8px;
+        overflow-x: auto;
+    }
+    .navbar a, .navbar .nav-link {
+        font-size: 10px;
+        gap: 4px;
+    }
+    .btn {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+    .footer p {
+        font-size: 10px;
+        gap: 8px;
+    }
+    .footer p::before, .footer p::after {
+        width: 24px;
+    }
     .register-button {
         padding: 8px 10px;
         font-size: 10px;
     }
     .register-button i {
+        display: none;
+    }
+    .perfil-dropdown {
+        width: 240px;
+    }
+    .perfil-avatar {
+        width: 32px;
+        height: 32px;
+    }
+    .perfil-seta {
         display: none;
     }
 }
