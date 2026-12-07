@@ -1,8 +1,4 @@
-/* =========================================================
-   HCJ MOTORS | CSS PRINCIPAL 
-   Flask + Jinja2 | Estilos compartilhados | Dark / Sakura
-   Estrutura compartilhada: cabeçalho, navegação e rodapé
-   ========================================================= */
+/* ==================================================== HCJ MOTORS | CSS PRINCIPAL ============================================= */
 /* 01. CORES, TIPOGRAFIA E MEDIDAS */
 :root {
     --bg-dark: #0B0B0D;
@@ -30,8 +26,7 @@
     --radius-pill: 999px;
 }
 
-/* 02. TEMAS (dark é o padrão caso o atributo não exista) */
-
+/* 02. TEMAS */
 :root,
 [data-theme="dark"] {
     --bg: var(--bg-dark);
@@ -54,57 +49,48 @@
 }
 
 /* 03. BASE */
-
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
-
 html {
     scroll-behavior: smooth;
 }
-
 body {
     margin: 0;
     min-height: 100vh;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-body);
-    transition: background-color var(--transition), color var(--transition);
+    transition: background-color var(--transition),
+                color var(--transition);
 }
-
 a {
     color: inherit;
     text-decoration: none;
 }
-
 button,
 input {
     font: inherit;
 }
-
 button {
     cursor: pointer;
 }
-
 img {
     display: block;
     max-width: 100%;
 }
-
 .container {
     width: min(var(--container-width), 92%);
     margin-inline: auto;
 }
-
 :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 3px;
 }
 
 /* 04. CABEÇALHO FIXO */
-
 .header {
     position: sticky;
     top: 0;
@@ -113,59 +99,49 @@ img {
     background: var(--header-bg);
     border-bottom: 1px solid var(--border);
 }
-
 .header-content {
-    min-height: var(--header-height);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    min-height: var(--header-height);
     gap: 24px;
 }
 
+/* 05. LOGOTIPO */
 .logo {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
 }
-
 .logo img {
     width: 56px;
     height: 52px;
     object-fit: contain;
 }
-
-.logo-dark,
+.logo-dark {
+    display: block;
+}
 .logo-light {
     display: none;
 }
-
-:root .logo-dark,
-[data-theme="dark"] .logo-dark {
-    display: block;
-}
-
 [data-theme="light"] .logo-dark {
     display: none;
 }
-
 [data-theme="light"] .logo-light {
     display: block;
 }
-
 .logo-name {
     display: flex;
     flex-direction: column;
     align-items: center;
     line-height: 1;
 }
-
 .logo-name strong {
     font: 800 23px var(--font-title);
     letter-spacing: 2px;
     color: var(--primary);
 }
-
 .logo-name small {
     margin-top: 4px;
     font-size: 8px;
@@ -173,16 +149,13 @@ img {
     color: var(--text);
 }
 
-/* 05. NAVEGAÇÃO E AÇÕES */
-
+/* 06. NAVEGAÇÃO PRINCIPAL */
 .navbar {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 24px;
 }
-
-.navbar a,
 .navbar .nav-link {
     position: relative;
     display: inline-flex;
@@ -194,18 +167,13 @@ img {
     white-space: nowrap;
     transition: color var(--transition);
 }
-
-.navbar a i {
+.navbar .nav-link i {
     font-size: 13px;
 }
-
-.navbar a:hover,
-.navbar a.active,
+.navbar .nav-link:hover,
 .navbar .nav-link.active {
     color: var(--primary);
 }
-
-.navbar a.active::after,
 .navbar .nav-link.active::after {
     content: '';
     position: absolute;
@@ -216,12 +184,12 @@ img {
     right: 0;
 }
 
+/* 07. AÇÕES DO CABEÇALHO */
 .header-actions {
     display: flex;
     align-items: center;
     gap: 9px;
 }
-
 .icon-button {
     display: inline-flex;
     align-items: center;
@@ -233,33 +201,47 @@ img {
     border: 1px solid transparent;
     border-radius: 50%;
     color: var(--text);
-    transition: color var(--transition), border-color var(--transition);
+    transition: color var(--transition),
+                border-color var(--transition);
 }
-
 .icon-button:hover,
 .icon-button.active {
     color: var(--primary);
     border-color: var(--border);
 }
 
-.login-button {
+/* 08. BOTÕES DE AUTENTICAÇÃO */
+.login-button,
+.register-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 34px;
-    padding: 8px 19px;
     border-radius: var(--radius-pill);
-    background: var(--primary);
-    color: #FFF;
     font-size: 12px;
     font-weight: 700;
+    white-space: nowrap;
 }
-
+.login-button {
+    padding: 8px 19px;
+    background: var(--primary);
+    color: #FFFFFF;
+}
 .login-button:hover {
     background: var(--primary-hover);
 }
+.register-button {
+    gap: 7px;
+    padding: 8px 16px;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+.register-button:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+}
 
-/* Botões compartilhados */
+/* 09. BOTÕES COMPARTILHADOS */
 .btn {
     display: inline-flex;
     justify-content: center;
@@ -271,77 +253,188 @@ img {
     border-radius: var(--radius-pill);
     font-size: 12px;
     font-weight: 700;
-    transition: transform var(--transition), background-color var(--transition);
+    transition: transform var(--transition),
+                background-color var(--transition);
 }
-
 .btn:hover {
     transform: translateY(-2px);
 }
-
 .btn-primary {
     background: var(--primary);
-    color: #FFF;
+    color: #FFFFFF;
 }
-
 .btn-primary:hover {
     background: var(--primary-hover);
 }
-
 .btn-outline {
     border-color: currentColor;
     color: inherit;
     background: rgba(0, 0, 0, .08);
 }
-
 .btn-outline:hover {
     background: var(--primary);
-    color: #FFF;
+    color: #FFFFFF;
     border-color: var(--primary);
 }
 
-/* BOTÃO SAIR */
-
-.logout-form {
-    display: inline-flex;
-    margin: 0;
+/* 10. MENU DO PERFIL */
+.menu-perfil {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.perfil-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
 }
 
-.logout-button {
-    display: inline-flex;
+/* Avatares */
+.perfil-avatar,
+.perfil-avatar-grande {
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    min-height: 34px;
-    padding: 8px 19px;
-    border: none;
-    border-radius: var(--radius-pill);
-    background: var(--primary);
-    color: #FFFFFF;
-    font-family: var(--font-body);
-    font-size: 12px;
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+.perfil-avatar {
+    width: 36px;
+    height: 36px;
+    color: var(--text);
+    font-size: 15px;
+    transition: border-color var(--transition);
+}
+.perfil-avatar-grande {
+    width: 44px;
+    height: 44px;
+    color: var(--primary);
+    font-size: 19px;
+}
+.perfil-toggle:hover .perfil-avatar {
+    border-color: var(--primary);
+}
+
+/* Seta do menu */
+.perfil-seta {
+    font-size: 10px;
+    color: var(--text-muted-current);
+    transition: transform var(--transition);
+}
+.perfil-toggle[aria-expanded="true"] .perfil-seta {
+    transform: rotate(180deg);
+}
+
+/* Menu suspenso */
+.perfil-dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    z-index: 2000;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+.perfil-dropdown[hidden] {
+    display: none;
+}
+
+/* Identificação do usuário */
+.perfil-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 10px;
+}
+.perfil-informacoes {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 5px;
+}
+.perfil-informacoes strong {
+    overflow: hidden;
+    color: var(--text);
+    font-size: 14px;
     font-weight: 700;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    cursor: pointer;
-    transition: background-color var(--transition);
+}
+.perfil-informacoes span {
+    color: var(--text-muted-current);
+    font-size: 12px;
 }
 
-.logout-button:hover {
-    background: var(--primary-hover);
+/* Divisores */
+.perfil-divisor {
+    height: 1px;
+    margin: 7px 0;
+    background: var(--border);
 }
 
-.logout-button i {
+/* Opções do menu */
+.perfil-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-body);
     font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition),
+                color var(--transition);
+}
+.perfil-item i {
+    width: 18px;
+    color: var(--text-muted-current);
+    font-size: 15px;
+    text-align: center;
+}
+.perfil-item:hover {
+    background: var(--card);
+}
+.perfil-item:hover i {
+    color: var(--primary);
 }
 
-/* 09. RODAPÉ COM LINHAS DECORATIVAS */
+/* Encerrar sessão */
+.perfil-logout {
+    margin: 0;
+}
+.perfil-sair,
+.perfil-sair i {
+    color: var(--primary);
+}
+.perfil-sair:hover {
+    background: rgba(225, 6, 0, 0.10);
+}
 
+/* 11. RODAPÉ */
 .footer {
     padding: 22px 12px;
     background: var(--bg);
     color: var(--text-muted-current);
     text-align: center;
 }
-
 .footer p {
     display: flex;
     align-items: center;
@@ -350,7 +443,6 @@ img {
     margin: 0;
     font-size: 11px;
 }
-
 .footer p::before,
 .footer p::after {
     content: '';
@@ -360,115 +452,86 @@ img {
     background: var(--border);
 }
 
+/* 12. RESPONSIVIDADE */
 @media (max-width: 900px) {
     .header-content {
         flex-wrap: wrap;
         padding-top: 8px;
         gap: 10px;
     }
-
     .navbar {
         order: 3;
         width: 100%;
         gap: 20px;
     }
-
-    .navbar a,
     .navbar .nav-link {
         min-height: 40px;
     }
 }
-
 @media (max-width: 600px) {
     .container {
         width: 92%;
     }
-
     .logo img {
         width: 48px;
         height: 45px;
     }
-
     .logo-name strong {
         font-size: 19px;
     }
-
     .header-actions {
         gap: 4px;
     }
-
     .login-button {
         padding: 8px 13px;
     }
-
+    .register-button {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+    .register-button i {
+        display: none;
+    }
     .navbar {
         justify-content: space-between;
         gap: 8px;
         overflow-x: auto;
     }
-
-    .navbar a,
     .navbar .nav-link {
         font-size: 10px;
         gap: 4px;
     }
-
     .btn {
         padding: 10px 14px;
         font-size: 11px;
     }
-
+    .perfil-dropdown {
+        width: 240px;
+    }
+    .perfil-avatar {
+        width: 32px;
+        height: 32px;
+    }
+    .perfil-seta {
+        display: none;
+    }
     .footer p {
         font-size: 10px;
         gap: 8px;
     }
-
     .footer p::before,
     .footer p::after {
         width: 24px;
     }
 }
 
-/* 12. ACESSIBILIDADE */
+/* 13. ACESSIBILIDADE */
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
-    }
-}
-
-/* Cadastro de usuário */
-.register-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 34px;
-    padding: 8px 16px;
-    border: 1px solid var(--primary);
-    border-radius: var(--radius-pill);
-    color: var(--primary);
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.register-button:hover {
-    background: var(--primary);
-    color: #fff;
-}
-
-@media (max-width: 600px) {
-    .register-button {
-        padding: 8px 10px;
-        font-size: 10px;
-    }
-
-    .register-button i {
-        display: none;
     }
 }
