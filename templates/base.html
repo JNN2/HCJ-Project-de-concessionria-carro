@@ -90,6 +90,13 @@
                     Meus Anúncios
                 </a>
                 {% endif %}
+                <!-- Opção exclusiva do administrador -->
+                {% if administrador_autorizado() %}
+                    <a href="{{ url_for('painel_admin') }}" class="nav-link {% if request.endpoint == 'painel_admin' %}active{% endif %}">
+                        <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                        Administração
+                    </a>
+                {% endif %}
             </nav>
             <!-- =========================================
                  AÇÕES DO CABEÇALHO
