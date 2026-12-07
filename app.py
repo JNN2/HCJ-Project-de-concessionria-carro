@@ -40,6 +40,7 @@ app.jinja_env.globals.update(
 )
 
 
+
 @app.context_processor
 def disponibilizar_endpoints():
     return {
