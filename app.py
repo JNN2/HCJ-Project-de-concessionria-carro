@@ -20,6 +20,8 @@ from services.veiculos import (carregar_veiculos, formatar_preco)
 from routes.admin import registrar_rotas_admin
 from services.sessao import administrador_autorizado
 
+from routes.editar_dados import registrar_rotas_editar_dados
+
 # =====================================================
 # CONFIGURAÇÃO DA APLICAÇÃO
 # =====================================================
@@ -59,6 +61,7 @@ registrar_rotas_api_veiculos(app)
 # REGISTRO DAS ROTAS DE AUTENTICAÇÃO
 # =====================================================
 registrar_rotas_login(app)
+registrar_rotas_editar_dados(app)
 registrar_rotas_cadastro_usuario(app)
 registrar_rotas_perfil(app)
 # =====================================================
