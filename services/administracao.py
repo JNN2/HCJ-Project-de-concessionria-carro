@@ -2,7 +2,16 @@ import csv
 from services.autenticacao import CAMINHO_CSV
 from services.veiculos import carregar_veiculos
 
-# ======================== CONSULTA ADMINISTRATIVA DE USUÁRIOS ==================
+# =================================== CAMPOS PERMITIDOS NA CONSULTA ADMINISTRATIVA =====================================
+CAMPOS_USUARIOS_ADMIN = (
+    "id_usuario",
+    "nome",
+    "email",
+    "telefone",
+    "idade",
+    "perfil"
+)
+# ============================== CONSULTA ADMINISTRATIVA DE USUÁRIOS ============================================
 def consultar_usuarios():
     usuarios = []
     with open(CAMINHO_CSV, "r", encoding="utf-8-sig", newline="") as arquivo:
@@ -10,25 +19,20 @@ def consultar_usuarios():
         for usuario in leitor:
             if not usuario.get("id_usuario"):
                 continue
-
-            usuarios.append({
-                "id_usuario": usuario["id_usuario"],
-                "nome": usuario["nome"],
-                "email": usuario["email"],
-                "telefone": usuario["telefone"],
-                "idade": usuario["idade"],
-                "perfil": (
-                    usuario.get("perfil") or "comum"
-                ).strip().lower()
-            })
+            dados_usuario = {
+                campo: usuario.get(campo, "")
+                for campo in CAMPOS_USUARIOS_ADMIN
+            }
+            dados_usuario["perfil"] = (
+                dados_usuario["perfil"] or "comum"
+            ).strip().lower()
+            usuarios.append(dados_usuario)
     return usuarios
 
-# ============================ CONTAGEM DE USUÁRIOS =========================================
+# =================================== CONTAGEM DE USUÁRIOS ===========================================
 def contar_usuarios():
     return len(consultar_usuarios())
-
-# ========================  INDICADORES ADMINISTRATIVOS =============================================
-
+# ======================================= INDICADORES ADMINISTRATIVOS =============================================
 def obter_indicadores():
     veiculos = carregar_veiculos()
     anuncios_ativos = sum(
