@@ -41,14 +41,11 @@ app.jinja_env.globals.update(
     administrador_autorizado=administrador_autorizado
 )
 
-
-
 @app.context_processor
 def disponibilizar_endpoints():
     return {
         "endpoints_disponiveis": app.view_functions
     }
-
 
 # =====================================================
 # REGISTRO DAS ROTAS PÚBLICAS
