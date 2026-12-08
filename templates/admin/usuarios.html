@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}
+HCJ Motors | Usuários cadastrados
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- =============================== CONSULTA ADMINISTRATIVA DE USUÁRIOS ================================ -->
+<section class="admin-layout container">
+    <!-- MENU LATERAL -->
+    {% include "admin/navegacao.html" %}
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="admin-conteudo" id="modulo-usuarios">
+        <!-- CABEÇALHO -->
+        <div class="admin-cabecalho">
+            <div>
+                <span class="admin-identificacao">Área Administrativa</span>
+                <h1>Usuários cadastrados</h1>
+                <p>Consulte as contas cadastradas na plataforma HCJ Motors.</p>
+            </div>
+            <a href="{{ url_for('painel_admin') }}" class="btn btn-outline">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao painel
+            </a>
+        </div>
+        <!-- LISTA DE USUÁRIOS -->
+        {% set lista_usuarios = usuarios | default([], true) %}
+        <!-- INDICADOR -->
+        <div class="admin-usuarios-resumo">
+            <article class="admin-indicador">
+                <div class="admin-indicador-icone">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <span>Total de usuários cadastrados</span>
+                <strong>{{ lista_usuarios | length }}</strong>
+            </article>
+        </div>
+        <!-- TABELA ADMINISTRATIVA -->
+        <section class="admin-tabela-container" aria-labelledby="titulo-usuarios">
+            <div class="admin-tabela-cabecalho">
+                <div class="admin-secao-titulo">
+                    <h2 id="titulo-usuarios">Lista de usuários</h2>
+                    <p>Informações das contas cadastradas no sistema.</p>
+                </div>
+            </div>
+
+            {% if lista_usuarios %}
+                <div class="admin-tabela-scroll">
+                    <table class="admin-tabela" aria-labelledby="titulo-usuarios">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">E-mail</th>
+                                <th scope="col">Telefone</th>
+                                <th scope="col">Idade</th>
+                                <th scope="col">Perfil</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for usuario in lista_usuarios %}
+                                <tr>
+                                    <td>#{{ usuario.id_usuario }}</td>
+                                    <td>
+                                        <div class="admin-usuario">
+                                            <div class="admin-usuario-avatar">
+                                                <i class="fa-solid fa-user"></i>
+                                            </div>
+                                            <strong>{{ usuario.nome }}</strong>
+                                        </div>
+                                    </td>
+                                    <td>{{ usuario.email }}</td>
+                                    <td>{{ usuario.telefone }}</td>
+                                    <td>{{ usuario.idade }}</td>
+                                    <td>
+                                        {% if usuario.perfil == 'admin' %}
+                                            <span class="admin-usuario-perfil perfil-administrador">
+                                                <i class="fa-solid fa-shield-halved"></i>
+                                                Administrador
+                                            </span>
+                                        {% else %}
+                                            <span class="admin-usuario-perfil perfil-comum">
+                                                <i class="fa-solid fa-user"></i>
+                                                Usuário
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <!-- ESTADO VAZIO -->
+                <div class="admin-estado-vazio">
+                    <div class="admin-estado-vazio-icone">
+                        <i class="fa-solid fa-users-slash"></i>
+                    </div>
+                    <h3>Nenhum usuário encontrado</h3>
+                    <p>Não há usuários cadastrados para exibir.</p>
+                </div>
+            {% endif %}
+            <!-- RODAPÉ DA TABELA -->
+            <div class="admin-tabela-rodape">
+                Exibindo {{ lista_usuarios | length }}
+                usuário(s) cadastrado(s).
+            </div>
+        </section>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}
