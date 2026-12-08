@@ -2,20 +2,33 @@ import csv
 from services.autenticacao import CAMINHO_CSV
 from services.veiculos import carregar_veiculos
 
-# =====================================================
-# CONTAGEM DE USUÁRIOS
-# =====================================================
-def contar_usuarios():
+# ======================== CONSULTA ADMINISTRATIVA DE USUÁRIOS ==================
+def consultar_usuarios():
+    usuarios = []
     with open(CAMINHO_CSV, "r", encoding="utf-8-sig", newline="") as arquivo:
         leitor = csv.DictReader(arquivo)
-        return sum(
-            1
-            for usuario in leitor
-            if usuario.get("id_usuario")
-        )
-# =====================================================
-# INDICADORES ADMINISTRATIVOS
-# =====================================================
+        for usuario in leitor:
+            if not usuario.get("id_usuario"):
+                continue
+
+            usuarios.append({
+                "id_usuario": usuario["id_usuario"],
+                "nome": usuario["nome"],
+                "email": usuario["email"],
+                "telefone": usuario["telefone"],
+                "idade": usuario["idade"],
+                "perfil": (
+                    usuario.get("perfil") or "comum"
+                ).strip().lower()
+            })
+    return usuarios
+
+# ============================ CONTAGEM DE USUÁRIOS =========================================
+def contar_usuarios():
+    return len(consultar_usuarios())
+
+# ========================  INDICADORES ADMINISTRATIVOS =============================================
+
 def obter_indicadores():
     veiculos = carregar_veiculos()
     anuncios_ativos = sum(

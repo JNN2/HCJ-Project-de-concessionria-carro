@@ -9,16 +9,18 @@
     </div>
     <!-- NAVEGAÇÃO -->
     <nav class="admin-menu" aria-label="Menu administrativo">
-        <a href="#visao-geral" class="admin-link active">
+        <!-- VISÃO GERAL -->
+        <a href="{{ url_for('painel_admin') }}" class="admin-link {% if request.endpoint == 'painel_admin' %}active{% endif %}">
             <i class="fa-solid fa-chart-line"></i>
             Visão Geral
         </a>
-        <a href="#modulo-usuarios" class="admin-link">
+        <!-- USUÁRIOS -->
+        <a href="{{ url_for('usuarios_admin') }}" class="admin-link {% if request.endpoint == 'usuarios_admin' %}active{% endif %}">
             <i class="fa-solid fa-users"></i>
             Usuários
         </a>
-
-        <a href="#modulo-anuncios" class="admin-link">
+        <!-- ANÚNCIOS -->
+        <a href="{{ url_for('painel_admin') }}#modulo-anuncios" class="admin-link">
             <i class="fa-solid fa-car-side"></i>
             Anúncios
         </a>

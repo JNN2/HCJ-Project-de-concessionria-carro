@@ -48,7 +48,16 @@ HCJ Motors | Usuários cadastrados
                 </div>
             </div>
 
-            {% if lista_usuarios %}
+            {% if erro %}
+                <div class="admin-estado-vazio" role="alert">
+                    <div class="admin-estado-vazio-icone">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3>Erro ao consultar usuários</h3>
+                    <p>{{ erro }}</p>
+                </div>
+            {% elif lista_usuarios %}
+            
                 <div class="admin-tabela-scroll">
                     <table class="admin-tabela" aria-labelledby="titulo-usuarios">
                         <thead>
