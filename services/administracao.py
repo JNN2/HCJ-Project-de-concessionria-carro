@@ -51,3 +51,21 @@ def obter_indicadores():
         "anuncios_ativos": anuncios_ativos,
         "anuncios_pausados": anuncios_pausados
     }
+# ======================== CONSULTA ADMINISTRATIVA DE ANÚNCIOS ==========================================
+def consultar_anuncios():
+    veiculos = carregar_veiculos()
+    anuncios = []
+    for veiculo in veiculos:
+        anuncio = {
+            "id": veiculo.get("id"),
+            "marca": veiculo.get("marca"),
+            "modelo": veiculo.get("modelo"),
+            "ano": veiculo.get("ano"),
+            "preco": veiculo.get("preco"),
+            "imagem": veiculo.get("imagem"),
+            "localizacao": veiculo.get("localizacao"),
+            "usuario_id": veiculo.get("usuario_id"),
+            "status": veiculo.get("status") or "ativo"
+        }
+        anuncios.append(anuncio)
+    return anuncios

@@ -20,7 +20,7 @@
             Usuários
         </a>
         <!-- ANÚNCIOS -->
-        <a href="{{ url_for('painel_admin') }}#modulo-anuncios" class="admin-link">
+        <a href="{{ url_for('anuncios_admin') }}" class="admin-link {% if request.endpoint == 'anuncios_admin' %}active{% endif %}">
             <i class="fa-solid fa-car-side"></i>
             Anúncios
         </a>
