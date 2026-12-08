@@ -1,9 +1,9 @@
 import csv
 from flask import render_template, current_app
 from services.sessao import admin_obrigatorio
-from services.administracao import (obter_indicadores,consultar_usuarios)
+from services.administracao import (obter_indicadores, consultar_usuarios, consultar_anuncios)
 
-# ================================ PAINEL ADMINISTRATIVO ===============================================
+# ===================================== PAINEL ADMINISTRATIVO ===============================================
 @admin_obrigatorio
 def painel_admin():
     try:
@@ -18,7 +18,8 @@ def painel_admin():
         "admin/painel.html",
         **indicadores
     )
-# ==================== CONSULTA ADMINISTRATIVA DE USUÁRIOS ================================================
+
+# ============================= CONSULTA ADMINISTRATIVA DE USUÁRIOS ==================================
 @admin_obrigatorio
 def usuarios_admin():
     try:
@@ -34,7 +35,24 @@ def usuarios_admin():
         "admin/usuarios.html",
         usuarios=usuarios
     )
-# ========================== REGISTRO DAS ROTAS ==========================================
+
+# ================================ CONSULTA ADMINISTRATIVA DE ANÚNCIOS =========================================
+@admin_obrigatorio
+def anuncios_admin():
+    try:
+        anuncios = consultar_anuncios()
+    except (OSError, ValueError, KeyError, csv.Error):
+        current_app.logger.exception("Falha ao consultar os anúncios cadastrados.")
+        return render_template(
+            "admin/anuncios.html",
+            anuncios=[],
+            erro="Não foi possível consultar os anúncios."
+        ), 500
+    return render_template(
+        "admin/anuncios.html",
+        anuncios=anuncios
+    )
+# ================================================ REGISTRO DAS ROTAS ADMINISTRATIVAS ==============================================
 def registrar_rotas_admin(app):
     app.add_url_rule(
         "/admin",
@@ -47,5 +65,12 @@ def registrar_rotas_admin(app):
         "/admin/usuarios",
         endpoint="usuarios_admin",
         view_func=usuarios_admin,
+        methods=["GET"]
+    )
+
+    app.add_url_rule(
+        "/admin/anuncios",
+        endpoint="anuncios_admin",
+        view_func=anuncios_admin,
         methods=["GET"]
     )
