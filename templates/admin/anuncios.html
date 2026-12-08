@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}
+HCJ Motors | Anúncios publicados
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================================ CONSULTA ADMINISTRATIVA DE ANÚNCIOS =========================================== -->
+<section class="admin-layout container">
+    <!-- MENU LATERAL -->
+    {% include "admin/navegacao.html" %}
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="admin-conteudo" id="modulo-anuncios">
+        <!-- CABEÇALHO -->
+        <div class="admin-cabecalho">
+            <div>
+                <span class="admin-identificacao">Área Administrativa</span>
+                <h1>Anúncios publicados</h1>
+                <p>Consulte os anúncios publicados por todos os vendedores da plataforma HCJ Motors.</p>
+            </div>
+
+            <a href="{{ url_for('painel_admin') }}" class="btn btn-outline">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao painel
+            </a>
+        </div>
+        {% set lista_anuncios = anuncios | default([], true) %}
+        <!-- INDICADORES -->
+        {% if not erro %}
+            <div class="admin-indicadores admin-anuncios-indicadores">
+                <!-- TOTAL DE ANÚNCIOS -->
+                <article class="admin-indicador">
+                    <div class="admin-indicador-icone">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <span>Total de anúncios</span>
+                    <strong>{{ lista_anuncios | length }}</strong>
+                </article>
+
+                <!-- ANÚNCIOS ATIVOS -->
+                <article class="admin-indicador">
+                    <div class="admin-indicador-icone indicador-ativo">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span>Anúncios ativos</span>
+                    <strong>{{ lista_anuncios | selectattr('status', 'equalto', 'ativo') | list | length }}</strong>
+                </article>
+
+                <!-- ANÚNCIOS PAUSADOS -->
+                <article class="admin-indicador">
+                    <div class="admin-indicador-icone indicador-pausado">
+                        <i class="fa-solid fa-circle-pause"></i>
+                    </div>
+                    <span>Anúncios pausados</span>
+                    <strong>{{ lista_anuncios | selectattr('status', 'equalto', 'pausado') | list | length }}</strong>
+                </article>
+            </div>
+        {% endif %}
+        <!-- LISTA ADMINISTRATIVA -->
+        <section class="admin-tabela-container" aria-labelledby="titulo-anuncios">
+            <div class="admin-tabela-cabecalho">
+                <div class="admin-secao-titulo">
+                    <h2 id="titulo-anuncios">Lista de anúncios</h2>
+                    <p>Informações dos veículos anunciados e seus respectivos vendedores.</p>
+                </div>
+            </div>
+            {% if erro %}
+                <!-- ESTADO DE ERRO -->
+                <div class="admin-estado-vazio" role="alert">
+                    <div class="admin-estado-vazio-icone">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3>Erro ao consultar anúncios</h3>
+                    <p>{{ erro }}</p>
+                </div>
+            {% elif lista_anuncios %}
+
+                <div class="admin-tabela-scroll">
+                    <table class="admin-tabela admin-tabela-anuncios" aria-labelledby="titulo-anuncios">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Veículo</th>
+                                <th scope="col">Ano</th>
+                                <th scope="col">Preço</th>
+                                <th scope="col">Vendedor</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for anuncio in lista_anuncios %}
+                                <tr>
+                                    <!-- IDENTIFICADOR -->
+                                    <td>#{{ anuncio.id }}</td>
+                                    <!-- VEÍCULO -->
+                                    <td>
+                                        <div class="admin-veiculo">
+                                            <div class="admin-veiculo-imagem">
+                                                {% if anuncio.imagem %}
+                                                    <img src="{{ url_for('static', filename='images/' ~ anuncio.imagem) }}" alt="{{ anuncio.marca }} {{ anuncio.modelo }}" loading="lazy">
+                                                {% else %}
+                                                    <i class="fa-solid fa-car-side"></i>
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="admin-veiculo-info">
+                                                <strong>{{ anuncio.marca }} {{ anuncio.modelo }}</strong>
+                                                <span>{{ anuncio.localizacao }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <!-- ANO -->
+                                    <td>{{ anuncio.ano }}</td>
+                                    <!-- PREÇO -->
+                                    <td class="admin-anuncio-preco">R$ {{ formatar_preco(anuncio.preco) }}</td>
+                                    <!-- VENDEDOR -->
+                                    <td>
+                                        <div class="admin-usuario">
+                                            <div class="admin-usuario-avatar">
+                                                <i class="fa-solid fa-user"></i>
+                                            </div>
+
+                                            <div class="admin-vendedor-info">
+                                                <strong>{{ anuncio.vendedor_nome or 'Vendedor não identificado' }}</strong>
+                                                <span>ID: {{ anuncio.usuario_id or '—' }}</span>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <!-- STATUS -->
+                                    <td>
+                                        {% if anuncio.status == 'ativo' %}
+                                            <span class="admin-anuncio-status status-ativo">
+                                                <i class="fa-solid fa-circle-check"></i>
+                                                Ativo
+                                            </span>
+
+                                        {% elif anuncio.status == 'pausado' %}
+                                            <span class="admin-anuncio-status status-pausado">
+                                                <i class="fa-solid fa-circle-pause"></i>
+                                                Pausado
+                                            </span>
+                                        {% else %}
+                                            <span class="admin-anuncio-status status-indefinido">Indefinido</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <!-- ESTADO VAZIO -->
+                <div class="admin-estado-vazio">
+                    <div class="admin-estado-vazio-icone">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3>Nenhum anúncio encontrado</h3>
+                    <p>Não há anúncios cadastrados para exibir.</p>
+                </div>
+            {% endif %}
+            <!-- RODAPÉ -->
+            {% if not erro %}
+                <div class="admin-tabela-rodape">
+                    Exibindo {{ lista_anuncios | length }}
+                    anúncio(s) cadastrado(s).
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}
