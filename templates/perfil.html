@@ -2,7 +2,9 @@
 
 {% block title %}Meu Perfil | HCJ Motors{% endblock %}
 
-{% block extra_css %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/perfil.css') }}">
+{% endblock %}
 {% block scripts %}{% endblock %}
 
 {% block content %}
@@ -17,6 +19,7 @@
             <p><strong>Email:</strong> {{ session.get('usuario_email') }}</p>
             <p><strong>Telefone:</strong> {{ telefone }}</p>
             <p><strong>Idade:</strong> {{ idade }}</p>
+            <a href="{{ url_for('editar_dados') }}">Editar meus dados</a>
         </div>
 
         <div class="acoes_perfil">
