@@ -5,6 +5,8 @@ def detalhes_veiculo(id):
     veiculo = buscar_veiculo_por_id(id)
     if veiculo is None:
         abort(404)
+    if veiculo.get("status") == "removido":
+        abort(404)
     # Permite que somente o proprietário consulte
     # os detalhes de um anúncio pausado.
     usuario_id = session.get("usuario_id")

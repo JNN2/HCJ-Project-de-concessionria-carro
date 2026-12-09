@@ -103,6 +103,8 @@ def atualizar_status_anuncio(anuncio_id, usuario_id, status):
         return "nao_encontrado"
     if not verificar_proprietario(anuncio, usuario_id):
         return "proibido"
+    if anuncio.get("status") == "removido":
+        return "proibido"
     anuncio["status"] = status
     gravar_anuncios(registros)
     return "atualizado"
