@@ -32,29 +32,31 @@ Meus Anúncios | HCJ Motors
                     <span class="anuncio-status">
                         {{ anuncio.status|capitalize }}
                     </span>
-                    <div class="anuncio-acoes">
-                        <!-- Visualizar detalhes do veículo -->
-                        <a href="{{ url_for('detalhes_veiculo', id=anuncio.id) }}">
-                            Ver detalhes
-                        </a>
-                        <!-- Editar anúncio do veículo -->
-                        <a href="{{ url_for('editar_anuncio', id=anuncio.id) }}"
-                        class="btn-editar">
-                            <i class="fas fa-pen-to-square"></i>
-                            Editar
-                        </a>
-                        <!-- Pausar ou reativar anúncio -->
-                        <button type="button"
-                                class="btn-status"
-                                data-id="{{ anuncio.id }}"
-                                data-status="{{ anuncio.status }}">
-                            {% if anuncio.status == 'ativo' %}
-                                Pausar
-                            {% else %}
-                                Reativar
-                            {% endif %}
-                        </button>
-                    </div>
+                    {% if anuncio.status != 'removido' %}
+                        <div class="anuncio-acoes">
+                            <!-- Visualizar detalhes do veículo -->
+                            <a href="{{ url_for('detalhes_veiculo', id=anuncio.id) }}">
+                                Ver detalhes
+                            </a>
+                            <!-- Editar anúncio do veículo -->
+                            <a href="{{ url_for('editar_anuncio', id=anuncio.id) }}"
+                            class="btn-editar">
+                                <i class="fas fa-pen-to-square"></i>
+                                Editar
+                            </a>
+                            <!-- Pausar ou reativar anúncio -->
+                            <button type="button"
+                                    class="btn-status"
+                                    data-id="{{ anuncio.id }}"
+                                    data-status="{{ anuncio.status }}">
+                                {% if anuncio.status == 'ativo' %}
+                                    Pausar
+                                {% else %}
+                                    Reativar
+                                {% endif %}
+                            </button>
+                        </div>
+                    {% endif %}
 
                 </div>
             </article>
