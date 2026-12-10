@@ -777,3 +777,22 @@
         width: 100%;
     }
 }
+/* =================================== 12. PROCESSAMENTO DA REMOÇÃO ADMINISTRATIVA ================================================== */
+.admin-btn-confirmar:disabled,
+.admin-btn-cancelar:disabled,
+.admin-modal-fechar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+.admin-modal .admin-modal-mensagem {
+    padding: 12px;
+    background: rgba(225, 6, 0, 0.08);
+    border: 1px solid rgba(225, 6, 0, 0.25);
+    border-radius: 8px;
+    color: var(--primary);
+    font-size: 13px;
+}
+.admin-modal-mensagem[hidden] {
+    display: none;
+}
