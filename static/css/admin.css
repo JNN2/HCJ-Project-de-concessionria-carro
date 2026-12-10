@@ -590,3 +590,190 @@
         grid-template-columns: 1fr;
     }
 }
+/* ==================================  11. REMOÇÃO ADMINISTRATIVA DE ANÚNCIOS ===================================== */
+/* BOTÃO DE REMOÇÃO */
+.admin-btn-remover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 12px;
+    background: rgba(225, 6, 0, 0.08);
+    border: 1px solid rgba(225, 6, 0, 0.25);
+    border-radius: 8px;
+    color: var(--primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.admin-btn-remover:hover {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+.admin-acao-indisponivel {
+    color: var(--text-muted-current);
+    font-size: 12px;
+}
+/* MODAL DE CONFIRMAÇÃO */
+.admin-modal {
+    position: fixed;
+    inset: 0;
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+.admin-modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+.admin-modal-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+}
+/* CABEÇALHO DO MODAL */
+.admin-modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.admin-modal-icone {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    background: rgba(225, 6, 0, 0.10);
+    border: 1px solid rgba(225, 6, 0, 0.20);
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 24px;
+}
+.admin-modal-fechar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--text-muted-current);
+    font-size: 18px;
+    cursor: pointer;
+}
+.admin-modal-fechar:hover {
+    background: var(--card);
+    color: var(--text);
+}
+/* TEXTOS DO MODAL */
+.admin-modal h2 {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-title);
+    font-size: 22px;
+    font-weight: 700;
+}
+.admin-modal p {
+    margin: 0;
+    color: var(--text-muted-current);
+    font-size: 14px;
+    line-height: 1.7;
+}
+/* INFORMAÇÕES DO ANÚNCIO */
+.admin-modal-anuncio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+.admin-modal-anuncio strong {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+}
+.admin-modal-anuncio span {
+    color: var(--text-muted-current);
+    font-size: 12px;
+}
+/* AÇÕES DO MODAL */
+.admin-modal-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.admin-btn-cancelar,
+.admin-btn-confirmar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.admin-btn-cancelar {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+.admin-btn-cancelar:hover {
+    background: var(--card);
+}
+.admin-btn-confirmar {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: #FFFFFF;
+}
+.admin-btn-confirmar:hover {
+    background: var(--primary-hover);
+}
+.admin-modal-mensagem {
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+/* ACESSIBILIDADE */
+.admin-btn-remover:focus-visible,
+.admin-btn-cancelar:focus-visible,
+.admin-btn-confirmar:focus-visible,
+.admin-modal-fechar:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+/* RESPONSIVIDADE */
+@media (max-width: 480px) {
+    .admin-modal-conteudo {
+        padding: 20px;
+    }
+    .admin-modal h2 {
+        font-size: 19px;
+    }
+    .admin-modal-acoes {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+    .admin-btn-cancelar,
+    .admin-btn-confirmar {
+        width: 100%;
+    }
+}

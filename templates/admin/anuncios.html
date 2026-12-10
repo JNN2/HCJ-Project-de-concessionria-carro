@@ -90,6 +90,7 @@ HCJ Motors | Anúncios publicados
                                 <th scope="col">Preço</th>
                                 <th scope="col">Vendedor</th>
                                 <th scope="col">Status</th>
+                                <th scope="col">Ações</th>
                             </tr>
                         </thead>
 
@@ -151,6 +152,25 @@ HCJ Motors | Anúncios publicados
                                             <span class="admin-anuncio-status status-indefinido">Indefinido</span>
                                         {% endif %}
                                     </td>
+                                    <!-- AÇÕES ADMINISTRATIVAS -->
+
+                                    <td>
+                                        {% if anuncio.status != 'removido' %}
+                                            <button type="button" class="admin-btn-remover" 
+                                                data-remover-anuncio 
+                                                data-anuncio-id="{{ anuncio.id }}"
+                                                data-anuncio-nome="{{ anuncio.marca }} {{ anuncio.modelo }}"
+                                                data-anuncio-vendedor="{{ anuncio.vendedor_nome or 'Vendedor não identificado' }}"
+                                                aria-haspopup="dialog">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                                Remover
+                                            </button>
+                                        {% else %}
+                                            <span class="admin-acao-indisponivel">
+                                                Removido
+                                            </span>
+                                        {% endif %}
+                                    </td>
                                 </tr>
                             {% endfor %}
                         </tbody>
@@ -176,8 +196,45 @@ HCJ Motors | Anúncios publicados
         </section>
     </div>
 </section>
+<!-- =================================== MODAL DE REMOÇÃO ADMINISTRATIVA ========================================== -->
+<dialog class="admin-modal" id="modal-remover-anuncio" aria-labelledby="modal-remover-titulo" aria-describedby="modal-remover-descricao">
+    <div class="admin-modal-conteudo">
+        <!-- CABEÇALHO -->
+        <div class="admin-modal-cabecalho">
+            <div class="admin-modal-icone">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <button type="button" class="admin-modal-fechar" id="fechar-modal-remocao" aria-label="Fechar confirmação">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <!-- INFORMAÇÕES -->
+        <h2 id="modal-remover-titulo">Remover anúncio irregular?</h2>
+        <p id="modal-remover-descricao">Ao confirmar a remoção, este anúncio deixará de aparecer no catálogo público da plataforma.</p>
+        <!-- ANÚNCIO SELECIONADO -->
+        <div class="admin-modal-anuncio">
+            <strong id="modal-anuncio-nome"></strong>
+            <span id="modal-anuncio-vendedor"></span>
+            <span id="modal-anuncio-id"></span>
+        </div>
+        <!-- MENSAGEM DE RETORNO -->
+        <p class="admin-modal-mensagem" id="modal-remocao-mensagem" role="status" hidden></p>
+        <!-- AÇÕES -->
+        <div class="admin-modal-acoes">
+            <button type="button" class="admin-btn-cancelar" id="cancelar-remocao" autofocus>
+                Cancelar
+            </button>
+            <button type="button" class="admin-btn-confirmar" id="confirmar-remocao">
+                <i class="fa-solid fa-trash-can"></i>
+                Confirmar remoção
+            </button>
+        </div>
+    </div>
+</dialog>
 
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/admin_anuncios.js') }}" defer></script>
 {% endblock %}
