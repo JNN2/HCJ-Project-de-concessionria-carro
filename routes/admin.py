@@ -1,7 +1,7 @@
 import csv
-from flask import render_template, current_app
+from flask import render_template, current_app, jsonify
 from services.sessao import admin_obrigatorio
-from services.administracao import (obter_indicadores, consultar_usuarios, consultar_anuncios)
+from services.administracao import (obter_indicadores, consultar_usuarios, consultar_anuncios, remover_anuncio_irregular)
 
 # ===================================== PAINEL ADMINISTRATIVO ===============================================
 @admin_obrigatorio
@@ -52,6 +52,23 @@ def anuncios_admin():
         "admin/anuncios.html",
         anuncios=anuncios
     )
+
+
+@admin_obrigatorio
+def remover_anuncio_admin(anuncio_id):
+    try:
+        resultado = remover_anuncio_irregular(anuncio_id)
+    except (OSError, ValueError, csv.Error):
+        current_app.logger.exception("Falha ao remover anúncio irregular.")
+        return jsonify(sucesso=False, mensagem="Não foi possível remover o anúncio."), 500
+
+    if resultado == "nao_encontrado":
+        return jsonify(sucesso=False, mensagem="Anúncio não encontrado."), 404
+    if resultado == "ja_removido":
+        return jsonify(sucesso=False, mensagem="Este anúncio já foi removido."), 409
+
+    return jsonify(sucesso=True, status="removido", mensagem="Anúncio removido com sucesso."), 200
+
 # ================================================ REGISTRO DAS ROTAS ADMINISTRATIVAS ==============================================
 def registrar_rotas_admin(app):
     app.add_url_rule(
@@ -73,4 +90,11 @@ def registrar_rotas_admin(app):
         endpoint="anuncios_admin",
         view_func=anuncios_admin,
         methods=["GET"]
+    )
+
+    app.add_url_rule(
+        "/admin/anuncios/<int:anuncio_id>/remover",
+        endpoint="remover_anuncio_admin",
+        view_func=remover_anuncio_admin,
+        methods=["POST"]
     )

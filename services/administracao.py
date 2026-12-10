@@ -1,5 +1,6 @@
 import csv
 from services.autenticacao import CAMINHO_CSV
+from services.anuncios import ler_anuncios, buscar_anuncio, gravar_anuncios
 from services.veiculos import carregar_veiculos
 
 # ==================================== CAMPOS PERMITIDOS NA CONSULTA ADMINISTRATIVA ===============================================
@@ -79,3 +80,18 @@ def consultar_anuncios():
         }
         anuncios.append(anuncio)
     return anuncios
+
+
+def remover_anuncio_irregular(anuncio_id):
+    """Retira um anúncio do catálogo sem apagar seu registro ou suas fotos."""
+    registros = ler_anuncios()
+    anuncio = buscar_anuncio(registros, anuncio_id)
+
+    if anuncio is None:
+        return "nao_encontrado"
+    if anuncio.get("status") == "removido":
+        return "ja_removido"
+
+    anuncio["status"] = "removido"
+    gravar_anuncios(registros)
+    return "removido"
