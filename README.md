@@ -4,11 +4,11 @@
 
 ### Tema escuro
 
-<img src="static/images/homepage_black.png" width="100%" alt="Homepage tema escuro">
+<img src="static/images/hcj_black_main.png" width="100%" alt="Homepage tema escuro">
 
 ### Tema claro
 
-<img src="static/images/homepage_white.png" width="100%" alt="Homepage tema claro">
+<img src="static/images/hcj_white_main.png" width="100%" alt="Homepage tema claro">
 
 ## Descrição do projeto
 
@@ -53,7 +53,7 @@ O HCJ Motors é uma plataforma web desenvolvida para facilitar a compra e venda 
 
 O sistema utiliza uma arquitetura cliente-servidor organizada em três camadas: apresentação, aplicação e armazenamento de dados.
 
-<img src="static/images/mermaid-diagram.png" width="100%" alt="Arquitetura do projeto">
+<img src="static/images/mvc.png" width="100%" alt="Arquitetura do projeto">
 
 - **Cliente:** interface web acessada pelo navegador.
 - **Servidor:** processamento das requisições, regras de negócio, rotas Flask e renderização dos templates Jinja2.
